@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz App Profile</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #2c1654, #4b2584);
+        background-size: cover;
+        background-attachment: fixed;
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("/api/placeholder/1920/1080");
+        background-size: cover;
+        opacity: 0.1;
+        z-index: -1;
+      }
+
+      .container {
+        max-width: 800px;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 20px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .form-container,
+      .dashboard-container {
+        background-color: rgba(28, 14, 56, 0.8);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        animation: fadeIn 1s ease-out;
+        width: 100%;
+      }
+
+      .dashboard-container {
+        display: none;
+      }
+
+      h2 {
+        font-size: 32px;
+        text-align: center;
+        margin-bottom: 30px;
+        color: #d9a7ff;
+        text-shadow: 0 2px 10px rgba(167, 87, 255, 0.5);
+        animation: pulseText 2s infinite alternate;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #b388ff;
+        letter-spacing: 1px;
+        font-weight: 500;
+        transform: translateY(0);
+        transition: all 0.3s ease;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 15px;
+        background-color: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(150, 106, 255, 0.3);
+        border-radius: 8px;
+        color: #fff;
+        font-size: 16px;
+        transition: all 0.3s ease;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        background-color: rgba(255, 255, 255, 0.12);
+        border-color: #b388ff;
+        box-shadow: 0 0 10px rgba(179, 136, 255, 0.5);
+        outline: none;
+      }
+
+      .form-row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .form-row .form-group {
+        flex: 1;
+        margin-bottom: 0;
+      }
+
+      .radio-group {
+        display: flex;
+        gap: 20px;
+        margin-top: 5px;
+      }
+
+      .radio-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .radio-option input {
+        width: auto;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+        justify-content: center;
+      }
+
+      .btn {
+        padding: 14px 25px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(-100%);
+        transition: all 0.3s ease;
+      }
+
+      .btn:hover::before {
+        transform: translateX(0);
+      }
+
+      .btn-submit {
+        background: linear-gradient(135deg, #9c27b0, #673ab7);
+        color: white;
+        box-shadow: 0 4px 15px rgba(156, 39, 176, 0.4);
+      }
+
+      .btn-clear {
+        background: transparent;
+        border: 2px solid #9c27b0;
+        color: #b388ff;
+      }
+
+      .btn-back {
+        background: transparent;
+        border: 2px solid #b388ff;
+        color: #b388ff;
+      }
+
+      .btn-logout {
+        background: linear-gradient(135deg, #ff5252, #ff1744);
+        color: white;
+        box-shadow: 0 4px 15px rgba(255, 23, 68, 0.4);
+      }
+
+      .btn-quiz {
+        background: linear-gradient(135deg, #00c853, #009688);
+        color: white;
+        box-shadow: 0 4px 15px rgba(0, 200, 83, 0.4);
+        margin-left: 15px;
+      }
+
+      .btn-submit:hover {
+        box-shadow: 0 6px 20px rgba(156, 39, 176, 0.6);
+        transform: translateY(-2px);
+      }
+
+      .btn-clear:hover,
+      .btn-back:hover {
+        background-color: rgba(156, 39, 176, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .btn-logout:hover {
+        box-shadow: 0 6px 20px rgba(255, 23, 68, 0.6);
+        transform: translateY(-2px);
+      }
+
+      .btn-quiz:hover {
+        box-shadow: 0 6px 20px rgba(0, 200, 83, 0.6);
+        transform: translateY(-2px);
+      }
+
+      .profile-info {
+        background-color: rgba(40, 20, 80, 0.5);
+        border-radius: 15px;
+        padding: 25px;
+        margin-top: 30px;
+        animation: slideUp 0.8s ease-out;
+      }
+
+      .profile-row {
+        display: flex;
+        border-bottom: 1px solid rgba(179, 136, 255, 0.2);
+        padding: 15px 0;
+      }
+
+      .profile-row:last-child {
+        border-bottom: none;
+      }
+
+      .profile-label {
+        font-weight: 600;
+        width: 40%;
+        color: #b388ff;
+      }
+
+      .profile-value {
+        flex: 1;
+        color: #fff;
+      }
+
+      .avatar-container {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 30px;
+      }
+
+      .avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: #d9a7ff;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .avatar::after {
+        content: "";
+        position: absolute;
+        width: 150%;
+        height: 150%;
+        background: linear-gradient(
+          135deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transform: rotate(45deg);
+        animation: glare 3s infinite;
+      }
+
+      .quiz-button-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulseText {
+        from {
+          text-shadow: 0 0 5px rgba(167, 87, 255, 0.5);
+        }
+        to {
+          text-shadow: 0 0 15px rgba(167, 87, 255, 0.8);
+        }
+      }
+
+      @keyframes glare {
+        0% {
+          left: -100%;
+          top: -100%;
+        }
+        100% {
+          left: 100%;
+          top: 100%;
+        }
+      }
+
+      .shake {
+        animation: shake 0.5s;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+          transform: translateX(-5px);
+        }
+        20%,
+        40%,
+        60%,
+        80% {
+          transform: translateX(5px);
+        }
+      }
+
+      .form-group.error input,
+      .form-group.error select {
+        border-color: #ff6b6b;
+        box-shadow: 0 0 5px rgba(255, 107, 107, 0.5);
+      }
+
+      .error-message {
+        color: #ff6b6b;
+        font-size: 12px;
+        margin-top: 5px;
+        display: none;
+      }
+
+      .form-group.error .error-message {
+        display: block;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .pulse-animation {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+          box-shadow: 0 4px 15px rgba(0, 200, 83, 0.4);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 8px 25px rgba(0, 200, 83, 0.6);
+        }
+        100% {
+          transform: scale(1);
+          box-shadow: 0 4px 15px rgba(0, 200, 83, 0.4);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Form Container -->
+      <div class="form-container" id="formContainer">
+        <h2>Create Your Profile</h2>
+        <form id="profileForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" required />
+              <div class="error-message">Please enter your first name</div>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" required />
+              <div class="error-message">Please enter your last name</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+            <div class="error-message">Please enter a valid email address</div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="age">Age</label>
+              <input
+                type="number"
+                id="age"
+                name="age"
+                min="8"
+                max="100"
+                required
+              />
+              <div class="error-message">Please enter a valid age (8-100)</div>
+            </div>
+            <div class="form-group">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob" required />
+              <div class="error-message">Please enter your date of birth</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="countryCode">Country Code</label>
+              <select id="countryCode" name="countryCode" required>
+                <option value="">Select Code</option>
+                <option value="+1">+1 (USA/Canada)</option>
+                <option value="+44">+44 (UK)</option>
+                <option value="+91">+91 (India)</option>
+                <option value="+61">+61 (Australia)</option>
+                <option value="+49">+49 (Germany)</option>
+                <option value="+33">+33 (France)</option>
+                <option value="+86">+86 (China)</option>
+                <option value="+52">+52 (Mexico)</option>
+                <option value="+81">+81 (Japan)</option>
+                <option value="+55">+55 (Brazil)</option>
+              </select>
+              <div class="error-message">Please select a country code</div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required />
+              <div class="error-message">Please enter a valid phone number</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="country">Country</label>
+            <select id="country" name="country" required>
+              <option value="">Select Country</option>
+              <option value="United States">United States</option>
+              <option value="Canada">Canada</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Australia">Australia</option>
+              <option value="India">India</option>
+              <option value="Germany">Germany</option>
+              <option value="France">France</option>
+              <option value="Japan">Japan</option>
+              <option value="China">China</option>
+              <option value="Brazil">Brazil</option>
+              <option value="Mexico">Mexico</option>
+              <option value="South Africa">South Africa</option>
+              <option value="Italy">Italy</option>
+              <option value="Spain">Spain</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="error-message">Please select your country</div>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="3" required></textarea>
+            <div class="error-message">Please enter your address</div>
+          </div>
+
+          <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="gender" value="male" required /> Male
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="gender" value="female" /> Female
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="gender" value="other" /> Other
+              </label>
+            </div>
+            <div class="error-message">Please select your gender</div>
+          </div>
+
+          <div class="form-group">
+            <label for="favoriteSubject">Favorite Subject</label>
+            <select id="favoriteSubject" name="favoriteSubject" required>
+              <option value="">Select Subject</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science</option>
+              <option value="History">History</option>
+              <option value="Geography">Geography</option>
+              <option value="Literature">Literature</option>
+              <option value="Languages">Languages</option>
+              <option value="Art">Art</option>
+              <option value="Music">Music</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Physical Education">Physical Education</option>
+              <option value="Other">Other</option>
+            </select>
+            <div class="error-message">Please select your favorite subject</div>
+          </div>
+
+          
+          <div class="btn-group">
+            <button type="button" class="btn btn-clear" id="clearBtn">
+              Clear
+            </button>
+            <button type="submit" class="btn btn-submit" id="submitBtn">
+              Submit
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Dashboard Container -->
+      <div class="dashboard-container" id="dashboardContainer">
+        <h2>User Profile Dashboard</h2>
+
+        <div class="avatar-container">
+          <div class="avatar" id="avatarInitials"></div>
+        </div>
+
+        <div class="profile-info" id="profileInfo">
+          <!-- Profile info will be populated by JavaScript -->
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn btn-back" id="backBtn">
+            Back to Form
+          </button>
+          <button type="button" class="btn btn-logout" id="logoutBtn">
+            Log Out
+          </button>
+        </div>
+
+        <!-- Start Quiz Button -->
+         <form action="categorie.html">
+            <div class="quiz-button-container">
+                <a
+                  href="quiz.html"
+                  class="btn btn-quiz pulse-animation"
+                  id="startQuizBtn"
+                  >Start Quiz</a
+                >
+         </form>
+        
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Get form and dashboard elements
+        const formContainer = document.getElementById("formContainer");
+        const dashboardContainer =
+          document.getElementById("dashboardContainer");
+        const profileForm = document.getElementById("profileForm");
+        const profileInfo = document.getElementById("profileInfo");
+        const clearBtn = document.getElementById("clearBtn");
+        const backBtn = document.getElementById("backBtn");
+        const logoutBtn = document.getElementById("logoutBtn");
+        const avatarInitials = document.getElementById("avatarInitials");
+        const startQuizBtn = document.getElementById("startQuizBtn");
+
+        // Form input validation animation
+        const inputs = document.querySelectorAll("input, select, textarea");
+        inputs.forEach((input) => {
+          input.addEventListener("focus", () => {
+            input.parentElement.classList.remove("error");
+          });
+        });
+
+        // Form submission
+        profileForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Reset error states
+          document.querySelectorAll(".form-group").forEach((group) => {
+            group.classList.remove("error");
+          });
+
+          // Validate form
+          let isValid = true;
+
+          // Check required fields
+          inputs.forEach((input) => {
+            if (input.hasAttribute("required") && !input.value) {
+              input.parentElement.classList.add("error");
+              isValid = false;
+            }
+          });
+
+          // Check email format
+          const email = document.getElementById("email");
+          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (email.value && !emailPattern.test(email.value)) {
+            email.parentElement.classList.add("error");
+            isValid = false;
+          }
+
+          // Check phone format
+          const phone = document.getElementById("phone");
+          if (phone.value && !/^\d{6,15}$/.test(phone.value)) {
+            phone.parentElement.classList.add("error");
+            isValid = false;
+          }
+
+          // Check age range
+          const age = document.getElementById("age");
+          if (age.value && (age.value < 8 || age.value > 100)) {
+            age.parentElement.classList.add("error");
+            isValid = false;
+          }
+
+          // Check gender selection
+          const genderInputs = document.querySelectorAll(
+            'input[name="gender"]'
+          );
+          const isGenderSelected = Array.from(genderInputs).some(
+            (input) => input.checked
+          );
+          if (!isGenderSelected) {
+            genderInputs[0].parentElement.parentElement.parentElement.classList.add(
+              "error"
+            );
+            isValid = false;
+          }
+
+          if (!isValid) {
+            // Shake the form to indicate validation error
+            formContainer.classList.add("shake");
+            setTimeout(() => {
+              formContainer.classList.remove("shake");
+            }, 500);
+            return;
+          }
+
+          // If form is valid, collect and display data
+          displayUserProfile();
+
+          // Switch to dashboard view with animation
+          formContainer.style.animation = "fadeIn 0.5s ease-out reverse";
+          setTimeout(() => {
+            formContainer.style.display = "none";
+            dashboardContainer.style.display = "block";
+            dashboardContainer.style.animation = "fadeIn 0.5s ease-out";
+          }, 400);
+        });
+
+        // Display user profile in dashboard
+        function displayUserProfile() {
+          const formData = new FormData(profileForm);
+          const userData = {};
+
+          for (const [key, value] of formData.entries()) {
+            userData[key] = value;
+          }
+
+          // Create avatar with initials
+          const firstInitial = userData.firstName.charAt(0).toUpperCase();
+          const lastInitial = userData.lastName.charAt(0).toUpperCase();
+          avatarInitials.textContent = `${firstInitial}${lastInitial}`;
+
+          // Format date
+          const dobDate = new Date(userData.dob);
+          const formattedDob = dobDate.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+
+          // Create profile information
+          const profileFields = [
+            {
+              label: "Name",
+              value: `${userData.firstName} ${userData.lastName}`,
+            },
+            { label: "Email", value: userData.email },
+            { label: "Age", value: userData.age },
+            { label: "Date of Birth", value: formattedDob },
+            {
+              label: "Phone",
+              value: `${userData.countryCode} ${userData.phone}`,
+            },
+            { label: "Country", value: userData.country },
+            { label: "Address", value: userData.address },
+            {
+              label: "Gender",
+              value:
+                userData.gender.charAt(0).toUpperCase() +
+                userData.gender.slice(1),
+            },
+            { label: "Favorite Subject", value: userData.favoriteSubject },
+          ];
+
+          // Clear existing profile info
+          profileInfo.innerHTML = "";
+
+          // Add profile fields to dashboard
+          profileFields.forEach((field) => {
+            const row = document.createElement("div");
+            row.className = "profile-row";
+
+            const label = document.createElement("div");
+            label.className = "profile-label";
+            label.textContent = field.label;
+
+            const value = document.createElement("div");
+            value.className = "profile-value";
+            value.textContent = field.value;
+
+            row.appendChild(label);
+            row.appendChild(value);
+            profileInfo.appendChild(row);
+          });
+
+          // Add subject info to quiz button
+          startQuizBtn.textContent = `Start  Quiz`;
+
+          // Add subject to quiz link
+          startQuizBtn.href = `quiz.html?subject=${encodeURIComponent(
+            userData.favoriteSubject
+          )}`;
+        }
+
+        // Clear form
+        clearBtn.addEventListener("click", function () {
+          profileForm.reset();
+          document.querySelectorAll(".form-group").forEach((group) => {
+            group.classList.remove("error");
+          });
+        });
+
+        // Back button
+        backBtn.addEventListener("click", function () {
+          dashboardContainer.style.animation = "fadeIn 0.5s ease-out reverse";
+          setTimeout(() => {
+            dashboardContainer.style.display = "none";
+            formContainer.style.display = "block";
+            formContainer.style.animation = "fadeIn 0.5s ease-out";
+          }, 400);
+        });
+
+        // Logout button
+        // Logout button
+        logoutBtn.addEventListener("click", function () {
+          // Add logout animation
+          dashboardContainer.style.animation = "fadeIn 0.5s ease-out reverse";
+          setTimeout(() => {
+            // Show success message
+            alert("You have been logged out successfully!");
+
+            // Navigate to home page
+            window.location.href = "home.html"; // Replace with your home page file name
+          }, 400);
+        });
+
+        // Add animation to form fields on page load
+        document.querySelectorAll(".form-group").forEach((group, index) => {
+          group.style.animation = `fadeIn 0.5s ease-out ${index * 0.05}s both`;
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Role Management</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#6366f1", secondary: "#8b5cf6" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      :where([class^="ri-"])::before {
+        content: "\f3c2";
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f9fafb;
+      }
+      .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: linear-gradient(
+          -45deg,
+          rgba(99, 102, 241, 0.05),
+          rgba(139, 92, 246, 0.05),
+          rgba(99, 102, 241, 0.08),
+          rgba(139, 92, 246, 0.08)
+        );
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+      }
+      @keyframes gradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #d1d5db;
+        border-radius: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #9ca3af;
+      }
+      .custom-checkbox {
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border: 1.5px solid #d1d5db;
+        border-radius: 4px;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .custom-checkbox:checked {
+        background-color: #6366f1;
+        border-color: #6366f1;
+      }
+      .custom-checkbox:checked::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 2px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 36px;
+        height: 20px;
+      }
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #e5e7eb;
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+      .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 2px;
+        bottom: 2px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+      input:checked + .toggle-slider {
+        background-color: #6366f1;
+      }
+      input:checked + .toggle-slider:before {
+        transform: translateX(16px);
+      }
+      .modal {
+        transition: opacity 0.25s ease;
+      }
+      .modal-container {
+        transition: transform 0.25s ease;
+      }
+      .modal.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modal.active .modal-container {
+        transform: scale(1);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="animated-bg"></div>
+    <div class="flex h-screen overflow-hidden">
+      <!-- Sidebar -->
+      <aside class="hidden md:flex md:flex-col w-64 bg-white shadow-lg">
+        <div class="p-4 border-b flex items-center">
+          <span class="font-['Pacifico'] text-2xl text-primary">QuizBuzz</span>
+        </div>
+        <div
+          class="flex flex-col flex-grow p-4 overflow-y-auto custom-scrollbar"
+        >
+          <nav class="flex-1 space-y-1">
+            <a
+              href="admin.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-dashboard-line"></i>
+              </div>
+              Dashboard
+            </a>
+            <a
+              href="admin.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-questionnaire-line"></i>
+              </div>
+              Quiz Management
+            </a>
+            <a
+              href="User Management.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-user-3-line"></i>
+              </div>
+              User Management
+            </a>
+            <a
+              href="Analytics.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-line-chart-line"></i>
+              </div>
+              Analytics
+            </a>
+            <a
+              href="Role Management.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-white bg-primary"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-shield-user-line"></i>
+              </div>
+              Role Management
+            </a>
+            <a
+              href="Settings.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-settings-3-line"></i>
+              </div>
+              Settings
+            </a>
+          </nav>
+        </div>
+        <div class="p-4 border-t text-xs text-gray-500">
+          <div class="flex items-center justify-between mb-2">
+            <span>System Version</span>
+            <span>v2.4.1</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Last Sync</span>
+            <span>2025-04-06 14:32</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Navbar -->
+        <header class="bg-white shadow-sm z-10">
+          <div class="px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center md:hidden">
+                <button
+                  type="button"
+                  class="p-2 rounded-md text-gray-500 hover:text-gray-600 hover:bg-gray-100 focus:outline-none"
+                >
+                  <div class="w-6 h-6 flex items-center justify-center">
+                    <i class="ri-menu-line"></i>
+                  </div>
+                </button>
+                <span class="ml-2 font-['Pacifico'] text-xl text-primary"
+                  >QuizBuzz</span
+                >
+              </div>
+              <div
+                class="flex-1 flex justify-center px-2 lg:ml-6 lg:justify-end"
+              >
+                <div class="max-w-lg w-full lg:max-w-xs">
+                  <label for="search" class="sr-only">Search</label>
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                    >
+                      <div
+                        class="w-5 h-5 flex items-center justify-center text-gray-400"
+                      >
+                        <i class="ri-search-line"></i>
+                      </div>
+                    </div>
+                    <input
+                      id="search"
+                      name="search"
+                      class="block w-full pl-10 pr-3 py-2 border-none rounded-md leading-5 bg-gray-100 placeholder-gray-500 focus:outline-none focus:bg-white focus:ring-2 focus:ring-primary text-sm"
+                      placeholder="Search roles..."
+                      type="search"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <button
+                  type="button"
+                  class="p-1 rounded-full text-gray-500 hover:text-gray-600 focus:outline-none relative"
+                >
+                  <div class="w-6 h-6 flex items-center justify-center">
+                    <i class="ri-notification-3-line"></i>
+                  </div>
+                  <span
+                    class="absolute top-0 right-0 block h-4 w-4 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center"
+                    >3</span
+                  >
+                </button>
+                <div class="ml-4 relative flex-shrink-0">
+                  <div>
+                    <button
+                      type="button"
+                      class="flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+                      id="user-menu-button"
+                    >
+                      <span class="sr-only">Open user menu</span>
+                      <img
+                        class="h-8 w-8 rounded-full object-cover"
+                        src="https://public.readdy.ai/ai/img_res/d7c76fb02d324c12bff32b2c10840cce.jpg"
+                        alt="User avatar"
+                      />
+                    </button>
+                  </div>
+                  <div
+                    class="hidden origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none"
+                    role="menu"
+                    aria-orientation="vertical"
+                    aria-labelledby="user-menu-button"
+                    tabindex="-1"
+                  >
+                    <a
+                      href="profile.html"
+                      class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      role="menuitem"
+                      >Your Profile</a
+                    >
+                    <a
+                      href="settings.html"
+                      class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      role="menuitem"
+                      >Settings</a
+                    >
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      role="menuitem"
+                      >Sign out</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page Content -->
+        <main
+          class="flex-1 overflow-y-auto custom-scrollbar bg-gray-50 p-4 sm:p-6 lg:p-8"
+        >
+          <div class="max-w-7xl mx-auto">
+            <!-- Page Header -->
+            <div
+              class="flex flex-col md:flex-row md:items-center md:justify-between mb-6"
+            >
+              <div>
+                <div class="flex items-center">
+                  <a
+                    href="admin.html"
+                    class="text-primary hover:text-primary-dark mr-2"
+                  >
+                    <div class="w-5 h-5 flex items-center justify-center">
+                      <i class="ri-arrow-left-line"></i>
+                    </div>
+                  </a>
+                  <h1 class="text-2xl font-bold text-gray-900">
+                    Role Management
+                  </h1>
+                </div>
+                <p class="mt-1 text-sm text-gray-500">
+                  Manage user roles and permissions for your quiz platform
+                </p>
+              </div>
+              <div class="mt-4 md:mt-0">
+                <button
+                  id="create-role-btn"
+                  class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button whitespace-nowrap"
+                >
+                  <div class="w-4 h-4 flex items-center justify-center mr-1">
+                    <i class="ri-add-line"></i>
+                  </div>
+                  Create New Role
+                </button>
+              </div>
+            </div>
+
+            <!-- Breadcrumb -->
+            <div class="mb-6">
+              <nav class="flex" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                  <li class="inline-flex items-center">
+                    <a
+                      href="admin.html"
+                      class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-primary"
+                    >
+                      <div
+                        class="w-4 h-4 flex items-center justify-center mr-2"
+                      >
+                        <i class="ri-home-line"></i>
+                      </div>
+                      Dashboard
+                    </a>
+                  </li>
+                  <li>
+                    <div class="flex items-center">
+                      <div
+                        class="w-4 h-4 flex items-center justify-center text-gray-400 mx-1"
+                      >
+                        <i class="ri-arrow-right-s-line"></i>
+                      </div>
+                      <a
+                        href="Analytics.html"
+                        class="text-sm font-medium text-gray-700 hover:text-primary"
+                        >Analytics</a
+                      >
+                    </div>
+                  </li>
+                  <li aria-current="page">
+                    <div class="flex items-center">
+                      <div
+                        class="w-4 h-4 flex items-center justify-center text-gray-400 mx-1"
+                      >
+                        <i class="ri-arrow-right-s-line"></i>
+                      </div>
+                      <span class="text-sm font-medium text-gray-500"
+                        >Role Management</span
+                      >
+                    </div>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+
+            <!-- Role Management Actions -->
+            <div class="bg-white rounded shadow p-4 mb-6">
+              <div
+                class="flex flex-col md:flex-row md:items-center md:justify-between"
+              >
+                <div
+                  class="flex flex-col sm:flex-row sm:items-center mb-4 md:mb-0"
+                >
+                  <div class="relative mr-0 sm:mr-4 mb-3 sm:mb-0">
+                    <div
+                      class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                    >
+                      <div
+                        class="w-5 h-5 flex items-center justify-center text-gray-400"
+                      >
+                        <i class="ri-filter-3-line"></i>
+                      </div>
+                    </div>
+                    <select
+                      class="pl-10 pr-10 py-2 border-gray-300 focus:ring-primary focus:border-primary block w-full rounded-md text-sm"
+                    >
+                      <option>All Roles</option>
+                      <option>Active Roles</option>
+                      <option>Inactive Roles</option>
+                    </select>
+                    <div
+                      class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none"
+                    >
+                      <div
+                        class="w-5 h-5 flex items-center justify-center text-gray-400"
+                      >
+                        <i class="ri-arrow-down-s-line"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                    >
+                      <div
+                        class="w-5 h-5 flex items-center justify-center text-gray-400"
+                      >
+                        <i class="ri-list-settings-line"></i>
+                      </div>
+                    </div>
+                    <select
+                      class="pl-10 pr-10 py-2 border-gray-300 focus:ring-primary focus:border-primary block w-full rounded-md text-sm"
+                    >
+                      <option>Bulk Actions</option>
+                      <option>Delete Selected</option>
+                      <option>Enable Selected</option>
+                      <option>Disable Selected</option>
+                    </select>
+                    <div
+                      class="absolute inset-y-0 right-0 flex items-center pr-2 pointer-events-none"
+                    >
+                      <div
+                        class="w-5 h-5 flex items-center justify-center text-gray-400"
+                      >
+                        <i class="ri-arrow-down-s-line"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center">
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                    >
+                      <div
+                        class="w-5 h-5 flex items-center justify-center text-gray-400"
+                      >
+                        <i class="ri-search-line"></i>
+                      </div>
+                    </div>
+                    <input
+                      type="text"
+                      placeholder="Search roles"
+                      class="pl-10 pr-3 py-2 border-gray-300 focus:ring-primary focus:border-primary block w-full rounded-md text-sm"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Roles Table -->
+            <div class="bg-white rounded shadow mb-6 overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                  <thead class="bg-gray-50">
+                    <tr>
+                      <th
+                        scope="col"
+                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      >
+                        <div class="flex items-center">
+                          <input type="checkbox" class="custom-checkbox mr-3" />
+                          <span>Role Name</span>
+                          <button
+                            class="ml-1 text-gray-400 hover:text-gray-500"
+                          >
+                            <div
+                              class="w-4 h-4 flex items-center justify-center"
+                            >
+                              <i class="ri-arrow-up-s-line"></i>
+                            </div>
+                          </button>
+                        </div>
+                      </th>
+                      <th
+                        scope="col"
+                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      >
+                        <div class="flex items-center">
+                          <span>Description</span>
+                        </div>
+                      </th>
+                      <th
+                        scope="col"
+                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      >
+                        <div class="flex items-center">
+                          <span>Permissions</span>
+                          <button
+                            class="ml-1 text-gray-400 hover:text-gray-500"
+                          >
+                            <div
+                              class="w-4 h-4 flex items-center justify-center"
+                            >
+                              <i class="ri-arrow-down-s-line"></i>
+                            </div>
+                          </button>
+                        </div>
+                      </th>
+                      <th
+                        scope="col"
+                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      >
+                        <div class="flex items-center">
+                          <span>Last Modified</span>
+                          <button
+                            class="ml-1 text-gray-400 hover:text-gray-500"
+                          >
+                            <div
+                              class="w-4 h-4 flex items-center justify-center"
+                            >
+                              <i class="ri-arrow-down-s-line"></i>
+                            </div>
+                          </button>
+                        </div>
+                      </th>
+                      <th
+                        scope="col"
+                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      >
+                        <span>Status</span>
+                      </th>
+                      <th
+                        scope="col"
+                        class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider"
+                      >
+                        <span>Actions</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="bg-white divide-y divide-gray-200">
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                          <input type="checkbox" class="custom-checkbox mr-3" />
+                          <div class="flex items-center">
+                            <div
+                              class="w-8 h-8 flex items-center justify-center rounded-md bg-primary bg-opacity-10 text-primary mr-3"
+                            >
+                              <i class="ri-admin-fill"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-900">
+                              Administrator
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-6 py-4">
+                        <div class="text-sm text-gray-500 max-w-xs">
+                          Full system access with all permissions to manage the
+                          entire quiz platform.
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">42 permissions</div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          2025-04-01 09:23
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <label class="toggle-switch">
+                          <input type="checkbox" checked />
+                          <span class="toggle-slider"></span>
+                        </label>
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                      >
+                        <div class="flex items-center justify-end space-x-2">
+                          <button
+                            class="text-primary hover:text-primary-dark p-1 rounded-full hover:bg-gray-100"
+                            title="Edit"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-pencil-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-gray-500 hover:text-gray-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Clone"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-file-copy-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-red-500 hover:text-red-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Delete"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-delete-bin-line"></i>
+                            </div>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                          <input type="checkbox" class="custom-checkbox mr-3" />
+                          <div class="flex items-center">
+                            <div
+                              class="w-8 h-8 flex items-center justify-center rounded-md bg-blue-500 bg-opacity-10 text-blue-500 mr-3"
+                            >
+                              <i class="ri-user-settings-fill"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-900">
+                              Content Manager
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-6 py-4">
+                        <div class="text-sm text-gray-500 max-w-xs">
+                          Manages quiz content, categories, and questions. Can
+                          create and edit quizzes but cannot modify system
+                          settings.
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">28 permissions</div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          2025-03-28 14:05
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <label class="toggle-switch">
+                          <input type="checkbox" checked />
+                          <span class="toggle-slider"></span>
+                        </label>
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                      >
+                        <div class="flex items-center justify-end space-x-2">
+                          <button
+                            class="text-primary hover:text-primary-dark p-1 rounded-full hover:bg-gray-100"
+                            title="Edit"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-pencil-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-gray-500 hover:text-gray-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Clone"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-file-copy-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-red-500 hover:text-red-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Delete"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-delete-bin-line"></i>
+                            </div>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                          <input type="checkbox" class="custom-checkbox mr-3" />
+                          <div class="flex items-center">
+                            <div
+                              class="w-8 h-8 flex items-center justify-center rounded-md bg-green-500 bg-opacity-10 text-green-500 mr-3"
+                            >
+                              <i class="ri-user-3-fill"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-900">
+                              Teacher
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-6 py-4">
+                        <div class="text-sm text-gray-500 max-w-xs">
+                          Creates and manages their own quizzes, views student
+                          results, and generates reports for their classes.
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">18 permissions</div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          2025-03-25 11:32
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <label class="toggle-switch">
+                          <input type="checkbox" checked />
+                          <span class="toggle-slider"></span>
+                        </label>
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                      >
+                        <div class="flex items-center justify-end space-x-2">
+                          <button
+                            class="text-primary hover:text-primary-dark p-1 rounded-full hover:bg-gray-100"
+                            title="Edit"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-pencil-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-gray-500 hover:text-gray-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Clone"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-file-copy-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-red-500 hover:text-red-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Delete"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-delete-bin-line"></i>
+                            </div>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                          <input type="checkbox" class="custom-checkbox mr-3" />
+                          <div class="flex items-center">
+                            <div
+                              class="w-8 h-8 flex items-center justify-center rounded-md bg-yellow-500 bg-opacity-10 text-yellow-500 mr-3"
+                            >
+                              <i class="ri-user-follow-fill"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-900">
+                              Student
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-6 py-4">
+                        <div class="text-sm text-gray-500 max-w-xs">
+                          Takes quizzes, views their own results and progress,
+                          and manages their personal profile.
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">8 permissions</div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          2025-03-20 15:47
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <label class="toggle-switch">
+                          <input type="checkbox" checked />
+                          <span class="toggle-slider"></span>
+                        </label>
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                      >
+                        <div class="flex items-center justify-end space-x-2">
+                          <button
+                            class="text-primary hover:text-primary-dark p-1 rounded-full hover:bg-gray-100"
+                            title="Edit"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-pencil-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-gray-500 hover:text-gray-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Clone"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-file-copy-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-red-500 hover:text-red-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Delete"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-delete-bin-line"></i>
+                            </div>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                          <input type="checkbox" class="custom-checkbox mr-3" />
+                          <div class="flex items-center">
+                            <div
+                              class="w-8 h-8 flex items-center justify-center rounded-md bg-purple-500 bg-opacity-10 text-purple-500 mr-3"
+                            >
+                              <i class="ri-line-chart-fill"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-900">
+                              Analytics Viewer
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-6 py-4">
+                        <div class="text-sm text-gray-500 max-w-xs">
+                          Read-only access to analytics and reports. Cannot
+                          modify content or settings.
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">5 permissions</div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          2025-03-15 10:18
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <label class="toggle-switch">
+                          <input type="checkbox" checked />
+                          <span class="toggle-slider"></span>
+                        </label>
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                      >
+                        <div class="flex items-center justify-end space-x-2">
+                          <button
+                            class="text-primary hover:text-primary-dark p-1 rounded-full hover:bg-gray-100"
+                            title="Edit"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-pencil-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-gray-500 hover:text-gray-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Clone"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-file-copy-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-red-500 hover:text-red-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Delete"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-delete-bin-line"></i>
+                            </div>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                          <input type="checkbox" class="custom-checkbox mr-3" />
+                          <div class="flex items-center">
+                            <div
+                              class="w-8 h-8 flex items-center justify-center rounded-md bg-gray-500 bg-opacity-10 text-gray-500 mr-3"
+                            >
+                              <i class="ri-eye-fill"></i>
+                            </div>
+                            <div class="text-sm font-medium text-gray-900">
+                              Guest
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="px-6 py-4">
+                        <div class="text-sm text-gray-500 max-w-xs">
+                          Limited access to public quizzes only. Cannot access
+                          any administrative features.
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">3 permissions</div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-500">
+                          2025-03-10 09:05
+                        </div>
+                      </td>
+                      <td class="px-6 py-4 whitespace-nowrap">
+                        <label class="toggle-switch">
+                          <input type="checkbox" />
+                          <span class="toggle-slider"></span>
+                        </label>
+                      </td>
+                      <td
+                        class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                      >
+                        <div class="flex items-center justify-end space-x-2">
+                          <button
+                            class="text-primary hover:text-primary-dark p-1 rounded-full hover:bg-gray-100"
+                            title="Edit"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-pencil-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-gray-500 hover:text-gray-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Clone"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-file-copy-line"></i>
+                            </div>
+                          </button>
+                          <button
+                            class="text-red-500 hover:text-red-700 p-1 rounded-full hover:bg-gray-100"
+                            title="Delete"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center"
+                            >
+                              <i class="ri-delete-bin-line"></i>
+                            </div>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div
+                class="px-6 py-4 border-t border-gray-200 flex items-center justify-between"
+              >
+                <div class="text-sm text-gray-500">
+                  Showing <span class="font-medium">1</span> to
+                  <span class="font-medium">6</span> of
+                  <span class="font-medium">6</span> roles
+                </div>
+                <div class="flex items-center space-x-2">
+                  <button
+                    class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled
+                  >
+                    Previous
+                  </button>
+                  <button
+                    class="px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled
+                  >
+                    Next
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Role Statistics -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+              <div class="bg-white rounded shadow p-5">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="text-lg font-medium text-gray-900">
+                    Role Distribution
+                  </h3>
+                  <button class="text-sm text-primary hover:text-primary-dark">
+                    View Details
+                  </button>
+                </div>
+                <div class="flex items-center justify-center h-60">
+                  <div class="w-full h-full" id="role-distribution-chart"></div>
+                </div>
+              </div>
+              <div class="bg-white rounded shadow p-5">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="text-lg font-medium text-gray-900">
+                    Permission Usage
+                  </h3>
+                  <button class="text-sm text-primary hover:text-primary-dark">
+                    View Details
+                  </button>
+                </div>
+                <div class="flex items-center justify-center h-60">
+                  <div class="w-full h-full" id="permission-usage-chart"></div>
+                </div>
+              </div>
+              <div class="bg-white rounded shadow p-5">
+                <div class="flex items-center justify-between mb-4">
+                  <h3 class="text-lg font-medium text-gray-900">
+                    Recent Activities
+                  </h3>
+                  <button class="text-sm text-primary hover:text-primary-dark">
+                    View All
+                  </button>
+                </div>
+                <div class="space-y-4 h-60 overflow-y-auto custom-scrollbar">
+                  <div class="flex items-start">
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-primary bg-opacity-10 text-primary mr-3 flex-shrink-0"
+                    >
+                      <i class="ri-edit-line"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm text-gray-900 font-medium">
+                        Administrator role updated
+                      </p>
+                      <p class="text-xs text-gray-500">
+                        Added 3 new permissions to the Administrator role
+                      </p>
+                      <p class="text-xs text-gray-400 mt-1">2025-04-06 09:23</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-green-500 bg-opacity-10 text-green-500 mr-3 flex-shrink-0"
+                    >
+                      <i class="ri-add-line"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm text-gray-900 font-medium">
+                        New role created
+                      </p>
+                      <p class="text-xs text-gray-500">
+                        Created Analytics Viewer role with 5 permissions
+                      </p>
+                      <p class="text-xs text-gray-400 mt-1">2025-03-15 10:18</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-yellow-500 bg-opacity-10 text-yellow-500 mr-3 flex-shrink-0"
+                    >
+                      <i class="ri-user-add-line"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm text-gray-900 font-medium">
+                        User role assigned
+                      </p>
+                      <p class="text-xs text-gray-500">
+                        Assigned Teacher role to 5 new users
+                      </p>
+                      <p class="text-xs text-gray-400 mt-1">2025-03-12 14:45</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-red-500 bg-opacity-10 text-red-500 mr-3 flex-shrink-0"
+                    >
+                      <i class="ri-delete-bin-line"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm text-gray-900 font-medium">
+                        Role deleted
+                      </p>
+                      <p class="text-xs text-gray-500">
+                        Deleted Moderator role and reassigned users
+                      </p>
+                      <p class="text-xs text-gray-400 mt-1">2025-03-08 11:32</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <div
+                      class="w-8 h-8 flex items-center justify-center rounded-full bg-blue-500 bg-opacity-10 text-blue-500 mr-3 flex-shrink-0"
+                    >
+                      <i class="ri-edit-line"></i>
+                    </div>
+                    <div>
+                      <p class="text-sm text-gray-900 font-medium">
+                        Permission updated
+                      </p>
+                      <p class="text-xs text-gray-500">
+                        Modified permissions for Content Manager role
+                      </p>
+                      <p class="text-xs text-gray-400 mt-1">2025-03-05 16:20</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Create/Edit Role Modal -->
+    <div
+      id="role-modal"
+      class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden modal"
+    >
+      <div
+        class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-hidden modal-container transform scale-95"
+      >
+        <div class="flex items-center justify-between px-6 py-4 border-b">
+          <h2 class="text-xl font-bold text-gray-900" id="modal-title">
+            Create New Role
+          </h2>
+          <button id="close-modal" class="text-gray-400 hover:text-gray-500">
+            <div class="w-6 h-6 flex items-center justify-center">
+              <i class="ri-close-line"></i>
+            </div>
+          </button>
+        </div>
+        <div
+          class="overflow-y-auto custom-scrollbar p-6 max-h-[calc(90vh-8rem)]"
+        >
+          <!-- Role Details -->
+          <div class="mb-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Role Details</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="role-name"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Role Name</label
+                >
+                <input
+                  type="text"
+                  id="role-name"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
+                  placeholder="Enter role name"
+                />
+              </div>
+              <div>
+                <label
+                  for="role-slug"
+                  class="block text-sm font-medium text-gray-700 mb-1"
+                  >Role Identifier</label
+                >
+                <input
+                  type="text"
+                  id="role-slug"
+                  class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
+                  placeholder="e.g. content_manager"
+                />
+              </div>
+            </div>
+            <div class="mt-4">
+              <label
+                for="role-description"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Description</label
+              >
+              <textarea
+                id="role-description"
+                rows="3"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
+                placeholder="Describe the purpose and responsibilities of this role"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Permissions -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-medium text-gray-900">Permissions</h3>
+              <div class="flex items-center space-x-4">
+                <button class="text-sm text-primary hover:text-primary-dark">
+                  Select All
+                </button>
+                <button class="text-sm text-gray-500 hover:text-gray-700">
+                  Deselect All
+                </button>
+              </div>
+            </div>
+
+            <!-- Dashboard Permissions -->
+            <div class="mb-6 border border-gray-200 rounded-md overflow-hidden">
+              <div
+                class="bg-gray-50 px-4 py-3 flex items-center justify-between cursor-pointer permission-header"
+              >
+                <div class="flex items-center">
+                  <input type="checkbox" class="custom-checkbox mr-3" />
+                  <h4 class="text-sm font-medium text-gray-900">
+                    Dashboard Access
+                  </h4>
+                </div>
+                <div
+                  class="w-5 h-5 flex items-center justify-center text-gray-500"
+                >
+                  <i class="ri-arrow-down-s-line"></i>
+                </div>
+              </div>
+              <div class="p-4 border-t border-gray-200 permission-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">View Dashboard</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">View Statistics</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >Export Dashboard Data</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >Customize Dashboard</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiz Management Permissions -->
+            <div class="mb-6 border border-gray-200 rounded-md overflow-hidden">
+              <div
+                class="bg-gray-50 px-4 py-3 flex items-center justify-between cursor-pointer permission-header"
+              >
+                <div class="flex items-center">
+                  <input type="checkbox" class="custom-checkbox mr-3" />
+                  <h4 class="text-sm font-medium text-gray-900">
+                    Quiz Management
+                  </h4>
+                </div>
+                <div
+                  class="w-5 h-5 flex items-center justify-center text-gray-500"
+                >
+                  <i class="ri-arrow-down-s-line"></i>
+                </div>
+              </div>
+              <div class="p-4 border-t border-gray-200 permission-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">View Quizzes</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Create Quizzes</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Edit Quizzes</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Delete Quizzes</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Manage Categories</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Manage Questions</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >Import/Export Quizzes</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Publish Quizzes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- User Management Permissions -->
+            <div class="mb-6 border border-gray-200 rounded-md overflow-hidden">
+              <div
+                class="bg-gray-50 px-4 py-3 flex items-center justify-between cursor-pointer permission-header"
+              >
+                <div class="flex items-center">
+                  <input type="checkbox" class="custom-checkbox mr-3" />
+                  <h4 class="text-sm font-medium text-gray-900">
+                    User Management
+                  </h4>
+                </div>
+                <div
+                  class="w-5 h-5 flex items-center justify-center text-gray-500"
+                >
+                  <i class="ri-arrow-down-s-line"></i>
+                </div>
+              </div>
+              <div class="p-4 border-t border-gray-200 permission-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">View Users</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Create Users</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Edit Users</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Delete Users</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Assign Roles</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >View User Activity</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >Manage User Groups</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >Import/Export Users</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Analytics Permissions -->
+            <div class="mb-6 border border-gray-200 rounded-md overflow-hidden">
+              <div
+                class="bg-gray-50 px-4 py-3 flex items-center justify-between cursor-pointer permission-header"
+              >
+                <div class="flex items-center">
+                  <input type="checkbox" class="custom-checkbox mr-3" />
+                  <h4 class="text-sm font-medium text-gray-900">Analytics</h4>
+                </div>
+                <div
+                  class="w-5 h-5 flex items-center justify-center text-gray-500"
+                >
+                  <i class="ri-arrow-down-s-line"></i>
+                </div>
+              </div>
+              <div class="p-4 border-t border-gray-200 permission-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">View Analytics</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Export Reports</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >View User Performance</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >View Quiz Performance</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Schedule Reports</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Share Reports</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- System Settings Permissions -->
+            <div class="mb-6 border border-gray-200 rounded-md overflow-hidden">
+              <div
+                class="bg-gray-50 px-4 py-3 flex items-center justify-between cursor-pointer permission-header"
+              >
+                <div class="flex items-center">
+                  <input type="checkbox" class="custom-checkbox mr-3" />
+                  <h4 class="text-sm font-medium text-gray-900">
+                    System Settings
+                  </h4>
+                </div>
+                <div
+                  class="w-5 h-5 flex items-center justify-center text-gray-500"
+                >
+                  <i class="ri-arrow-down-s-line"></i>
+                </div>
+              </div>
+              <div class="p-4 border-t border-gray-200 permission-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >Manage General Settings</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >Manage Roles & Permissions</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >Manage Integrations</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700"
+                      >Manage Email Templates</span
+                    >
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">View System Logs</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">Manage Backups</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">System Updates</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="checkbox" class="custom-checkbox mr-3" />
+                    <span class="text-sm text-gray-700">API Access</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="px-6 py-4 border-t bg-gray-50 flex items-center justify-end space-x-3"
+        >
+          <button
+            id="cancel-role"
+            class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button whitespace-nowrap"
+          >
+            Cancel
+          </button>
+          <button
+            id="save-role"
+            class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button whitespace-nowrap"
+          >
+            Save Role
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div
+      id="delete-modal"
+      class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden modal"
+    >
+      <div
+        class="bg-white rounded-lg shadow-xl w-full max-w-md modal-container transform scale-95"
+      >
+        <div class="p-6">
+          <div
+            class="flex items-center justify-center w-12 h-12 rounded-full bg-red-100 mx-auto mb-4"
+          >
+            <div class="w-6 h-6 flex items-center justify-center text-red-600">
+              <i class="ri-delete-bin-line"></i>
+            </div>
+          </div>
+          <h3 class="text-lg font-medium text-center text-gray-900 mb-2">
+            Delete Role
+          </h3>
+          <p class="text-sm text-center text-gray-500 mb-6">
+            Are you sure you want to delete this role? This action cannot be
+            undone and all users with this role will need to be reassigned.
+          </p>
+          <div class="flex items-center justify-center space-x-3">
+            <button
+              id="cancel-delete"
+              class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button whitespace-nowrap"
+            >
+              Cancel
+            </button>
+            <button
+              id="confirm-delete"
+              class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 !rounded-button whitespace-nowrap"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Notification -->
+    <div
+      id="success-notification"
+      class="fixed top-4 right-4 z-50 bg-green-50 border-l-4 border-green-500 p-4 rounded shadow-md hidden transform transition-transform duration-300 ease-in-out"
+    >
+      <div class="flex items-center">
+        <div
+          class="w-6 h-6 flex items-center justify-center text-green-500 mr-3"
+        >
+          <i class="ri-checkbox-circle-line"></i>
+        </div>
+        <div>
+          <p
+            class="text-sm font-medium text-green-800"
+            id="notification-message"
+          >
+            Role successfully saved!
+          </p>
+        </div>
+        <button
+          class="ml-6 text-green-500 hover:text-green-700"
+          id="close-notification"
+        >
+          <div class="w-5 h-5 flex items-center justify-center">
+            <i class="ri-close-line"></i>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+    <script>
+      // Toggle user menu
+      document
+        .getElementById("user-menu-button")
+        .addEventListener("click", function () {
+          const menu = this.nextElementSibling;
+          menu.classList.toggle("hidden");
+        });
+
+      // Mobile menu toggle
+      document
+        .querySelector(".md\\:hidden button")
+        .addEventListener("click", function () {
+          const sidebar = document.querySelector("aside");
+          sidebar.classList.toggle("hidden");
+        });
+
+      // Modal functionality
+      const roleModal = document.getElementById("role-modal");
+      const deleteModal = document.getElementById("delete-modal");
+      const successNotification = document.getElementById(
+        "success-notification"
+      );
+      // Open Role Modal
+      document
+        .getElementById("create-role-btn")
+        .addEventListener("click", function () {
+          document.getElementById("modal-title").textContent =
+            "Create New Role";
+          roleModal.classList.remove("hidden");
+          roleModal.classList.add("active");
+        });
+
+      // Close Role Modal
+      document
+        .getElementById("close-modal")
+        .addEventListener("click", function () {
+          roleModal.classList.remove("active");
+          setTimeout(() => {
+            roleModal.classList.add("hidden");
+          }, 250);
+        });
+
+      document
+        .getElementById("cancel-role")
+        .addEventListener("click", function () {
+          roleModal.classList.remove("active");
+          setTimeout(() => {
+            roleModal.classList.add("hidden");
+          }, 250);
+        });
+
+      // Save Role
+      document
+        .getElementById("save-role")
+        .addEventListener("click", function () {
+          roleModal.classList.remove("active");
+          setTimeout(() => {
+            roleModal.classList.add("hidden");
+            // Show success notification
+            successNotification.classList.remove("hidden");
+            successNotification.classList.add("translate-x-0");
+            successNotification.classList.remove("translate-x-full");
+
+            // Auto hide notification after 5 seconds
+            setTimeout(() => {
+              successNotification.classList.add("translate-x-full");
+              setTimeout(() => {
+                successNotification.classList.add("hidden");
+              }, 300);
+            }, 5000);
+          }, 250);
+        });
+
+      // Close notification
+      document
+        .getElementById("close-notification")
+        .addEventListener("click", function () {
+          successNotification.classList.add("translate-x-full");
+          setTimeout(() => {
+            successNotification.classList.add("hidden");
+          }, 300);
+        });
+
+      // Delete confirmation
+      document.querySelectorAll(".text-red-500").forEach((button) => {
+        button.addEventListener("click", function () {
+          deleteModal.classList.remove("hidden");
+          deleteModal.classList.add("active");
+        });
+      });
+
+      document
+        .getElementById("cancel-delete")
+        .addEventListener("click", function () {
+          deleteModal.classList.remove("active");
+          setTimeout(() => {
+            deleteModal.classList.add("hidden");
+          }, 250);
+        });
+
+      document
+        .getElementById("confirm-delete")
+        .addEventListener("click", function () {
+          deleteModal.classList.remove("active");
+          setTimeout(() => {
+            deleteModal.classList.add("hidden");
+            // Show success notification
+            document.getElementById("notification-message").textContent =
+              "Role successfully deleted!";
+            successNotification.classList.remove("hidden");
+            successNotification.classList.add("translate-x-0");
+            successNotification.classList.remove("translate-x-full");
+
+            // Auto hide notification after 5 seconds
+            setTimeout(() => {
+              successNotification.classList.add("translate-x-full");
+              setTimeout(() => {
+                successNotification.classList.add("hidden");
+              }, 300);
+            }, 5000);
+          }, 250);
+        });
+
+      // Permission accordion
+      document.querySelectorAll(".permission-header").forEach((header) => {
+        header.addEventListener("click", function () {
+          const content = this.nextElementSibling;
+          const icon = this.querySelector("i");
+
+          if (icon.classList.contains("ri-arrow-down-s-line")) {
+            icon.classList.remove("ri-arrow-down-s-line");
+            icon.classList.add("ri-arrow-up-s-line");
+          } else {
+            icon.classList.remove("ri-arrow-up-s-line");
+            icon.classList.add("ri-arrow-down-s-line");
+          }
+
+          if (content.style.maxHeight) {
+            content.style.maxHeight = null;
+          } else {
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        });
+      });
+
+      // Edit role buttons
+      document
+        .querySelectorAll(".text-primary.hover\\:text-primary-dark")
+        .forEach((button) => {
+          if (button.title === "Edit") {
+            button.addEventListener("click", function () {
+              document.getElementById("modal-title").textContent = "Edit Role";
+              roleModal.classList.remove("hidden");
+              roleModal.classList.add("active");
+            });
+          }
+        });
+
+      // Initialize Charts
+      document.addEventListener("DOMContentLoaded", function () {
+        // Role Distribution Chart
+        const roleDistributionChart = echarts.init(
+          document.getElementById("role-distribution-chart")
+        );
+        roleDistributionChart.setOption({
+          animation: false,
+          tooltip: {
+            trigger: "item",
+            backgroundColor: "rgba(255, 255, 255, 0.9)",
+            borderColor: "#e2e8f0",
+            textStyle: {
+              color: "#1f2937",
+            },
+          },
+          legend: {
+            orient: "vertical",
+            right: 10,
+            top: "center",
+            textStyle: {
+              color: "#1f2937",
+            },
+          },
+          series: [
+            {
+              name: "Users",
+              type: "pie",
+              radius: ["40%", "70%"],
+              center: ["40%", "50%"],
+              avoidLabelOverlap: false,
+              itemStyle: {
+                borderRadius: 8,
+                borderColor: "#fff",
+                borderWidth: 2,
+              },
+              label: {
+                show: false,
+              },
+              emphasis: {
+                label: {
+                  show: false,
+                },
+              },
+              labelLine: {
+                show: false,
+              },
+              data: [
+                { value: 425, name: "Administrator" },
+                { value: 1280, name: "Teacher" },
+                { value: 8540, name: "Student" },
+                { value: 320, name: "Content Manager" },
+                { value: 180, name: "Analytics Viewer" },
+              ],
+              color: [
+                "rgba(87, 181, 231, 1)",
+                "rgba(141, 211, 199, 1)",
+                "rgba(251, 191, 114, 1)",
+                "rgba(252, 141, 98, 1)",
+                "rgba(179, 179, 179, 1)",
+              ],
+            },
+          ],
+        });
+
+        // Permission Usage Chart
+        const permissionUsageChart = echarts.init(
+          document.getElementById("permission-usage-chart")
+        );
+        permissionUsageChart.setOption({
+          animation: false,
+          tooltip: {
+            trigger: "axis",
+            backgroundColor: "rgba(255, 255, 255, 0.9)",
+            borderColor: "#e2e8f0",
+            textStyle: {
+              color: "#1f2937",
+            },
+          },
+          grid: {
+            left: "3%",
+            right: "4%",
+            bottom: "3%",
+            top: "3%",
+            containLabel: true,
+          },
+          xAxis: {
+            type: "category",
+            data: ["Dashboard", "Quiz", "User", "Analytics", "Settings"],
+            axisLine: {
+              lineStyle: {
+                color: "#e2e8f0",
+              },
+            },
+            axisLabel: {
+              color: "#1f2937",
+            },
+          },
+          yAxis: {
+            type: "value",
+            axisLine: {
+              show: false,
+            },
+            axisTick: {
+              show: false,
+            },
+            axisLabel: {
+              color: "#1f2937",
+            },
+            splitLine: {
+              lineStyle: {
+                color: "#e2e8f0",
+              },
+            },
+          },
+          series: [
+            {
+              name: "Permissions",
+              type: "bar",
+              barWidth: "60%",
+              data: [4, 8, 8, 6, 8],
+              itemStyle: {
+                color: "rgba(141, 211, 199, 1)",
+                borderRadius: [4, 4, 0, 0],
+              },
+            },
+          ],
+        });
+
+        // Handle window resize
+        window.addEventListener("resize", function () {
+          roleDistributionChart.resize();
+          permissionUsageChart.resize();
+        });
+      });
+    </script>
+  </body>
+</html>

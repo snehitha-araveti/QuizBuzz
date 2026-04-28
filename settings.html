@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#6366f1", secondary: "#8b5cf6" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      :where([class^="ri-"])::before {
+        content: "\f3c2";
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f9fafb;
+      }
+      .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        background: linear-gradient(
+          -45deg,
+          rgba(99, 102, 241, 0.05),
+          rgba(139, 92, 246, 0.05),
+          rgba(99, 102, 241, 0.08),
+          rgba(139, 92, 246, 0.08)
+        );
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+      }
+      @keyframes gradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f1f1f1;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #d1d5db;
+        border-radius: 8px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #9ca3af;
+      }
+      .custom-checkbox {
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border: 1.5px solid #d1d5db;
+        border-radius: 4px;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .custom-checkbox:checked {
+        background-color: #6366f1;
+        border-color: #6366f1;
+      }
+      .custom-checkbox:checked::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 2px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 36px;
+        height: 20px;
+      }
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .toggle-slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #e5e7eb;
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+      .toggle-slider:before {
+        position: absolute;
+        content: "";
+        height: 16px;
+        width: 16px;
+        left: 2px;
+        bottom: 2px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+      input:checked + .toggle-slider {
+        background-color: #6366f1;
+      }
+      input:checked + .toggle-slider:before {
+        transform: translateX(16px);
+      }
+      .color-picker {
+        appearance: none;
+        width: 30px;
+        height: 30px;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        padding: 0;
+      }
+      .color-picker::-webkit-color-swatch-wrapper {
+        padding: 0;
+      }
+      .color-picker::-webkit-color-swatch {
+        border: none;
+        border-radius: 50%;
+      }
+      .range-slider {
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 5px;
+        background: #e5e7eb;
+        outline: none;
+      }
+      .range-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #6366f1;
+        cursor: pointer;
+      }
+      .range-slider::-moz-range-thumb {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #6366f1;
+        cursor: pointer;
+        border: none;
+      }
+      .theme-option {
+        border: 2px solid transparent;
+        transition: all 0.2s ease;
+      }
+      .theme-option.active {
+        border-color: #6366f1;
+      }
+      .theme-option:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      }
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      .tab-button {
+        position: relative;
+      }
+      .tab-button.active::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: #6366f1;
+      }
+      .settings-nav-item {
+        position: relative;
+        transition: all 0.2s ease;
+      }
+      .settings-nav-item::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 3px;
+        background-color: #6366f1;
+        opacity: 0;
+        transition: all 0.2s ease;
+      }
+      .settings-nav-item.active {
+        background-color: rgba(99, 102, 241, 0.1);
+      }
+      .settings-nav-item.active::before {
+        opacity: 1;
+      }
+      .settings-nav-item:hover:not(.active) {
+        background-color: rgba(99, 102, 241, 0.05);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="animated-bg"></div>
+    <div class="flex h-screen overflow-hidden">
+      <!-- Sidebar -->
+      <aside class="hidden md:flex md:flex-col w-64 bg-white shadow-lg">
+        <div class="p-4 border-b flex items-center">
+          <span class="font-['Pacifico'] text-2xl text-primary">logo</span>
+        </div>
+        <div
+          class="flex flex-col flex-grow p-4 overflow-y-auto custom-scrollbar"
+        >
+          <nav class="flex-1 space-y-1">
+            <a
+              href="admin.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-dashboard-line"></i>
+              </div>
+              Dashboard
+            </a>
+            <a
+              href="admin.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-questionnaire-line"></i>
+              </div>
+              Quiz Management
+            </a>
+            <a
+              href="User Management.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-user-3-line"></i>
+              </div>
+              User Management
+            </a>
+            <a
+              href="Analytics.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-line-chart-line"></i>
+              </div>
+              Analytics
+            </a>
+            <a
+              href="Role Management.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-gray-700 hover:bg-gray-100"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-shield-user-line"></i>
+              </div>
+              Role Management
+            </a>
+            <a
+              href="Settings.html"
+              class="flex items-center px-4 py-3 text-sm font-medium rounded-md text-white bg-primary"
+            >
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-settings-3-line"></i>
+              </div>
+              Settings
+            </a>
+          </nav>
+        </div>
+        <div class="p-4 border-t text-xs text-gray-500">
+          <div class="flex items-center justify-between mb-2">
+            <span>System Version</span>
+            <span>v2.4.1</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Last Sync</span>
+            <span>2025-04-06 14:32</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Navbar -->
+        <header class="bg-white shadow-sm z-10">
+          <div class="px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center md:hidden">
+                <button
+                  type="button"
+                  class="p-2 rounded-md text-gray-500 hover:text-gray-600 hover:bg-gray-100 focus:outline-none"
+                >
+                  <div class="w-6 h-6 flex items-center justify-center">
+                    <i class="ri-menu-line"></i>
+                  </div>
+                </button>
+                <span class="ml-2 font-['Pacifico'] text-xl text-primary"
+                  >logo</span
+                >
+              </div>
+              <div
+                class="flex-1 flex justify-center px-2 lg:ml-6 lg:justify-end"
+              >
+                <div class="max-w-lg w-full lg:max-w-xs">
+                  <label for="search" class="sr-only">Search</label>
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"
+                    >
+                      <div
+                        class="w-5 h-5 flex items-center justify-center text-gray-400"
+                      >
+                        <i class="ri-search-line"></i>
+                      </div>
+                    </div>
+                    <input
+                      id="search"
+                      name="search"
+                      class="block w-full pl-10 pr-3 py-2 border-none rounded-md leading-5 bg-gray-100 placeholder-gray-500 focus:outline-none focus:bg-white focus:ring-2 focus:ring-primary text-sm"
+                      placeholder="Search settings..."
+                      type="search"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <button
+                  type="button"
+                  class="p-1 rounded-full text-gray-500 hover:text-gray-600 focus:outline-none relative"
+                >
+                  <div class="w-6 h-6 flex items-center justify-center">
+                    <i class="ri-notification-3-line"></i>
+                  </div>
+                  <span
+                    class="absolute top-0 right-0 block h-4 w-4 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center"
+                    >3</span
+                  >
+                </button>
+                <div class="ml-4 relative flex-shrink-0">
+                  <div>
+                    <button
+                      type="button"
+                      class="flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+                      id="user-menu-button"
+                    >
+                      <span class="sr-only">Open user menu</span>
+                      <img
+                        class="h-8 w-8 rounded-full object-cover"
+                        src="https://public.readdy.ai/ai/img_res/d7c76fb02d324c12bff32b2c10840cce.jpg"
+                        alt="User avatar"
+                      />
+                    </button>
+                  </div>
+                  <div
+                    class="hidden origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none"
+                    role="menu"
+                    aria-orientation="vertical"
+                    aria-labelledby="user-menu-button"
+                    tabindex="-1"
+                  >
+                    <a
+                      href="profile.html"
+                      class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      role="menuitem"
+                      >Your Profile</a
+                    >
+                    <a
+                      href="settings.html"
+                      class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      role="menuitem"
+                      >Settings</a
+                    >
+                    <a
+                      href="#"
+                      class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                      role="menuitem"
+                      >Sign out</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Page Content -->
+        <main
+          class="flex-1 overflow-y-auto custom-scrollbar bg-gray-50 p-4 sm:p-6 lg:p-8"
+        >
+          <div class="max-w-7xl mx-auto">
+            <!-- Page Header -->
+            <div
+              class="flex flex-col md:flex-row md:items-center md:justify-between mb-6"
+            >
+              <div>
+                <div class="flex items-center">
+                  <a
+                    href="settings.html"
+                    class="text-primary hover:text-primary-dark mr-2"
+                  >
+                    <div class="w-5 h-5 flex items-center justify-center">
+                      <i class="ri-arrow-left-line"></i>
+                    </div>
+                  </a>
+                  <h1 class="text-2xl font-bold text-gray-900">Settings</h1>
+                </div>
+                <p class="mt-1 text-sm text-gray-500">
+                  Configure system-wide settings for your quiz platform
+                </p>
+              </div>
+            </div>
+
+            <!-- Breadcrumb -->
+            <div class="mb-6">
+              <nav class="flex" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-3">
+                  <li class="inline-flex items-center">
+                    <a
+                      href="admin.html"
+                      class="inline-flex items-center text-sm font-medium text-gray-700 hover:text-primary"
+                    >
+                      <div
+                        class="w-4 h-4 flex items-center justify-center mr-2"
+                      >
+                        <i class="ri-home-line"></i>
+                      </div>
+                      Dashboard
+                    </a>
+                  </li>
+                  <li aria-current="page">
+                    <div class="flex items-center">
+                      <div
+                        class="w-4 h-4 flex items-center justify-center text-gray-400 mx-1"
+                      >
+                        <i class="ri-arrow-right-s-line"></i>
+                      </div>
+                      <span class="text-sm font-medium text-gray-500"
+                        >Settings</span
+                      >
+                    </div>
+                  </li>
+                </ol>
+              </nav>
+            </div>
+
+            <!-- Settings Layout -->
+            <div class="flex flex-col lg:flex-row gap-6">
+              <!-- Settings Navigation -->
+              <div class="w-full lg:w-64 flex-shrink-0">
+                <div class="bg-white rounded shadow overflow-hidden">
+                  <div class="p-4 border-b">
+                    <h2 class="font-medium text-gray-900">Settings</h2>
+                  </div>
+                  <div class="p-2">
+                    <nav class="space-y-1">
+                      <a
+                        href="#general"
+                        class="settings-nav-item active flex items-center px-3 py-2 text-sm font-medium rounded-md text-gray-900 w-full"
+                      >
+                        <div
+                          class="w-5 h-5 flex items-center justify-center mr-3 text-gray-500"
+                        >
+                          <i class="ri-settings-4-line"></i>
+                        </div>
+                        General
+                      </a>
+                      <a
+                        href="#appearance"
+                        class="settings-nav-item flex items-center px-3 py-2 text-sm font-medium rounded-md text-gray-700 w-full"
+                      >
+                        <div
+                          class="w-5 h-5 flex items-center justify-center mr-3 text-gray-500"
+                        >
+                          <i class="ri-paint-brush-line"></i>
+                        </div>
+                        Appearance
+                      </a>
+                      <a
+                        href="#security"
+                        class="settings-nav-item flex items-center px-3 py-2 text-sm font-medium rounded-md text-gray-700 w-full"
+                      >
+                        <div
+                          class="w-5 h-5 flex items-center justify-center mr-3 text-gray-500"
+                        >
+                          <i class="ri-shield-keyhole-line"></i>
+                        </div>
+                        Security
+                      </a>
+                      <a
+                        href="notifications.html"
+                        class="settings-nav-item flex items-center px-3 py-2 text-sm font-medium rounded-md text-gray-700 w-full"
+                      >
+                        <div
+                          class="w-5 h-5 flex items-center justify-center mr-3 text-gray-500"
+                        >
+                          <i class="ri-notification-4-line"></i>
+                        </div>
+                        Notifications
+                      </a>
+                      <a
+                        href="#integrations"
+                        class="settings-nav-item flex items-center px-3 py-2 text-sm font-medium rounded-md text-gray-700 w-full"
+                      >
+                        <div
+                          class="w-5 h-5 flex items-center justify-center mr-3 text-gray-500"
+                        >
+                          <i class="ri-plug-line"></i>
+                        </div>
+                        Integrations
+                      </a>
+                      <a
+                        href="#backup"
+                        class="settings-nav-item flex items-center px-3 py-2 text-sm font-medium rounded-md text-gray-700 w-full"
+                      >
+                        <div
+                          class="w-5 h-5 flex items-center justify-center mr-3 text-gray-500"
+                        >
+                          <i class="ri-database-2-line"></i>
+                        </div>
+                        Backup & Maintenance
+                      </a>
+                    </nav>
+                  </div>
+                  <div class="p-4 border-t bg-gray-50">
+                    <div class="flex items-center">
+                      <div
+                        class="w-5 h-5 flex items-center justify-center mr-3 text-gray-500"
+                      >
+                        <i class="ri-information-line"></i>
+                      </div>
+                      <span class="text-xs text-gray-500"
+                        >Last saved: 2025-04-06 15:42</span
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Settings Content -->
+              <div class="flex-1">
+                <!-- General Settings -->
+                <div id="general" class="bg-white rounded shadow mb-6">
+                  <div class="px-6 py-4 border-b">
+                    <h2 class="text-lg font-medium text-gray-900">
+                      General Settings
+                    </h2>
+                    <p class="mt-1 text-sm text-gray-500">
+                      Configure basic platform settings
+                    </p>
+                  </div>
+                  <div class="p-6">
+                    <div class="space-y-6">
+                      <!-- Site Name -->
+                      <div>
+                        <label
+                          for="site-name"
+                          class="block text-sm font-medium text-gray-700 mb-1"
+                          >Site Name</label
+                        >
+                        <input
+                          type="text"
+                          id="site-name"
+                          value="QuizMaster Pro"
+                          class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
+                        />
+                        <p class="mt-1 text-xs text-gray-500">
+                          This name will appear in browser tabs and system
+                          emails
+                        </p>
+                      </div>
+                      <!-- Site Logo -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-1"
+                          >Site Logo</label
+                        >
+                        <div class="flex items-start space-x-4">
+                          <div
+                            class="flex-shrink-0 w-24 h-24 bg-gray-100 rounded-md flex items-center justify-center border border-gray-200"
+                          >
+                            <span class="font-['Pacifico'] text-xl text-primary"
+                              >logo</span
+                            >
+                          </div>
+                          <div class="flex-1">
+                            <div class="flex items-center space-x-3">
+                              <button
+                                class="px-3 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button whitespace-nowrap"
+                              >
+                                <div
+                                  class="w-4 h-4 flex items-center justify-center mr-1 inline-block"
+                                >
+                                  <i class="ri-upload-2-line"></i>
+                                </div>
+                                Upload New
+                              </button>
+                              <button
+                                class="px-3 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button whitespace-nowrap"
+                              >
+                                <div
+                                  class="w-4 h-4 flex items-center justify-center mr-1 inline-block"
+                                >
+                                  <i class="ri-delete-bin-line"></i>
+                                </div>
+                                Remove
+                              </button>
+                            </div>
+                            <p class="mt-2 text-xs text-gray-500">
+                              Recommended size: 200x200 pixels. Maximum file
+                              size: 2MB. Supported formats: PNG, JPG, SVG
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Timezone -->
+                      <div>
+                        <label
+                          for="timezone"
+                          class="block text-sm font-medium text-gray-700 mb-1"
+                          >Timezone</label
+                        >
+                        <div class="relative">
+                          <select
+                            id="timezone"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm appearance-none pr-10"
+                          >
+                            <option value="UTC">
+                              UTC (Coordinated Universal Time)
+                            </option>
+                            <option value="EST" selected>
+                              EST (Eastern Standard Time) UTC-5
+                            </option>
+                            <option value="CST">
+                              CST (Central Standard Time) UTC-6
+                            </option>
+                            <option value="MST">
+                              MST (Mountain Standard Time) UTC-7
+                            </option>
+                            <option value="PST">
+                              PST (Pacific Standard Time) UTC-8
+                            </option>
+                            <option value="GMT">
+                              GMT (Greenwich Mean Time) UTC+0
+                            </option>
+                            <option value="CET">
+                              CET (Central European Time) UTC+1
+                            </option>
+                            <option value="IST">
+                              IST (Indian Standard Time) UTC+5:30
+                            </option>
+                            <option value="JST">
+                              JST (Japan Standard Time) UTC+9
+                            </option>
+                            <option value="AEST">
+                              AEST (Australian Eastern Standard Time) UTC+10
+                            </option>
+                          </select>
+                          <div
+                            class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center text-gray-400"
+                            >
+                              <i class="ri-arrow-down-s-line"></i>
+                            </div>
+                          </div>
+                        </div>
+                        <p class="mt-1 text-xs text-gray-500">
+                          All dates and times will be displayed in this timezone
+                        </p>
+                      </div>
+
+                      <!-- Language -->
+                      <div>
+                        <label
+                          for="language"
+                          class="block text-sm font-medium text-gray-700 mb-1"
+                          >Default Language</label
+                        >
+                        <div class="relative">
+                          <select
+                            id="language"
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm appearance-none pr-10"
+                          >
+                            <option value="en" selected>English</option>
+                            <option value="es">Español (Spanish)</option>
+                            <option value="fr">Français (French)</option>
+                            <option value="de">Deutsch (German)</option>
+                            <option value="zh">中文 (Chinese)</option>
+                            <option value="ja">日本語 (Japanese)</option>
+                            <option value="ar">العربية (Arabic)</option>
+                            <option value="pt">Português (Portuguese)</option>
+                            <option value="ru">Русский (Russian)</option>
+                            <option value="hi">हिन्दी (Hindi)</option>
+                          </select>
+                          <div
+                            class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"
+                          >
+                            <div
+                              class="w-5 h-5 flex items-center justify-center text-gray-400"
+                            >
+                              <i class="ri-arrow-down-s-line"></i>
+                            </div>
+                          </div>
+                        </div>
+                        <p class="mt-1 text-xs text-gray-500">
+                          Default language for new users (they can change their
+                          preference)
+                        </p>
+                      </div>
+
+                      <!-- Date Format -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-1"
+                          >Date Format</label
+                        >
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+                          <div class="flex items-center">
+                            <input
+                              id="date-format-1"
+                              name="date-format"
+                              type="radio"
+                              checked
+                              class="custom-checkbox"
+                            />
+                            <label
+                              for="date-format-1"
+                              class="ml-3 text-sm text-gray-700"
+                              >MM/DD/YYYY (04/06/2025)</label
+                            >
+                          </div>
+                          <div class="flex items-center">
+                            <input
+                              id="date-format-2"
+                              name="date-format"
+                              type="radio"
+                              class="custom-checkbox"
+                            />
+                            <label
+                              for="date-format-2"
+                              class="ml-3 text-sm text-gray-700"
+                              >DD/MM/YYYY (06/04/2025)</label
+                            >
+                          </div>
+                          <div class="flex items-center">
+                            <input
+                              id="date-format-3"
+                              name="date-format"
+                              type="radio"
+                              class="custom-checkbox"
+                            />
+                            <label
+                              for="date-format-3"
+                              class="ml-3 text-sm text-gray-700"
+                              >YYYY-MM-DD (2025-04-06)</label
+                            >
+                          </div>
+                          <div class="flex items-center">
+                            <input
+                              id="date-format-4"
+                              name="date-format"
+                              type="radio"
+                              class="custom-checkbox"
+                            />
+                            <label
+                              for="date-format-4"
+                              class="ml-3 text-sm text-gray-700"
+                              >DD Month, YYYY (06 April, 2025)</label
+                            >
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Save Button -->
+                      <div class="flex justify-end">
+                        <button
+                          class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button whitespace-nowrap"
+                        >
+                          Save Changes
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Appearance Settings -->
+                <div id="appearance" class="bg-white rounded shadow mb-6">
+                  <div class="px-6 py-4 border-b">
+                    <h2 class="text-lg font-medium text-gray-900">
+                      Appearance
+                    </h2>
+                    <p class="mt-1 text-sm text-gray-500">
+                      Customize the look and feel of your platform
+                    </p>
+                  </div>
+                  <div class="p-6">
+                    <div class="space-y-6">
+                      <!-- Theme Selection -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-3"
+                          >Theme</label
+                        >
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                          <div
+                            class="theme-option active rounded overflow-hidden shadow cursor-pointer"
+                          >
+                            <div
+                              class="h-32 bg-gradient-to-r from-indigo-500 to-purple-500"
+                            ></div>
+                            <div class="p-3 bg-white">
+                              <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium text-gray-900"
+                                  >Modern</span
+                                >
+                                <div
+                                  class="w-5 h-5 flex items-center justify-center text-primary"
+                                >
+                                  <i class="ri-check-line"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            class="theme-option rounded overflow-hidden shadow cursor-pointer"
+                          >
+                            <div
+                              class="h-32 bg-gradient-to-r from-blue-500 to-teal-400"
+                            ></div>
+                            <div class="p-3 bg-white">
+                              <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium text-gray-900"
+                                  >Ocean</span
+                                >
+                              </div>
+                            </div>
+                          </div>
+                          <div
+                            class="theme-option rounded overflow-hidden shadow cursor-pointer"
+                          >
+                            <div
+                              class="h-32 bg-gradient-to-r from-gray-700 to-gray-900"
+                            ></div>
+                            <div class="p-3 bg-white">
+                              <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium text-gray-900"
+                                  >Dark Mode</span
+                                >
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Color Scheme -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-3"
+                          >Color Scheme</label
+                        >
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                          <div>
+                            <label
+                              for="primary-color"
+                              class="block text-sm text-gray-700 mb-1"
+                              >Primary Color</label
+                            >
+                            <div class="flex items-center space-x-3">
+                              <input
+                                type="color"
+                                id="primary-color"
+                                value="#6366f1"
+                                class="color-picker"
+                              />
+                              <input
+                                type="text"
+                                value="#6366f1"
+                                class="flex-1 px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
+                              />
+                            </div>
+                          </div>
+                          <div>
+                            <label
+                              for="secondary-color"
+                              class="block text-sm text-gray-700 mb-1"
+                              >Secondary Color</label
+                            >
+                            <div class="flex items-center space-x-3">
+                              <input
+                                type="color"
+                                id="secondary-color"
+                                value="#8b5cf6"
+                                class="color-picker"
+                              />
+                              <input
+                                type="text"
+                                value="#8b5cf6"
+                                class="flex-1 px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Layout Options -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-3"
+                          >Layout Options</label
+                        >
+                        <div class="space-y-4">
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Compact Mode</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Reduce spacing between elements</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Sticky Header</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Keep header visible when scrolling</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" checked />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Collapsed Sidebar</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Show only icons in sidebar by default</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Font Settings -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-3"
+                          >Font Settings</label
+                        >
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                          <div>
+                            <label
+                              for="font-family"
+                              class="block text-sm text-gray-700 mb-1"
+                              >Font Family</label
+                            >
+                            <div class="relative">
+                              <select
+                                id="font-family"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm appearance-none pr-10"
+                              >
+                                <option value="inter" selected>Inter</option>
+                                <option value="roboto">Roboto</option>
+                                <option value="opensans">Open Sans</option>
+                                <option value="lato">Lato</option>
+                                <option value="poppins">Poppins</option>
+                                <option value="montserrat">Montserrat</option>
+                              </select>
+                              <div
+                                class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"
+                              >
+                                <div
+                                  class="w-5 h-5 flex items-center justify-center text-gray-400"
+                                >
+                                  <i class="ri-arrow-down-s-line"></i>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div>
+                            <label
+                              for="font-size"
+                              class="block text-sm text-gray-700 mb-1"
+                              >Base Font Size</label
+                            >
+                            <div class="flex items-center space-x-3">
+                              <input
+                                type="range"
+                                id="font-size"
+                                min="12"
+                                max="20"
+                                value="16"
+                                class="range-slider flex-1"
+                              />
+                              <span
+                                class="text-sm text-gray-700 w-8 text-center"
+                                >16px</span
+                              >
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Custom CSS -->
+                      <div>
+                        <div class="flex items-center justify-between mb-1">
+                          <label
+                            for="custom-css"
+                            class="block text-sm font-medium text-gray-700"
+                            >Custom CSS</label
+                          >
+                          <button
+                            class="text-xs text-primary hover:text-primary-dark"
+                          >
+                            <div
+                              class="w-4 h-4 flex items-center justify-center mr-1 inline-block"
+                            >
+                              <i class="ri-information-line"></i>
+                            </div>
+                            CSS Guide
+                          </button>
+                        </div>
+                        <textarea
+                          id="custom-css"
+                          rows="4"
+                          class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm font-mono"
+                          placeholder="/* Add your custom CSS here */"
+                        ></textarea>
+                        <p class="mt-1 text-xs text-gray-500">
+                          Advanced: Add custom CSS to override default styles
+                        </p>
+                      </div>
+                      <!-- Save Button -->
+                      <div class="flex justify-end">
+                        <button
+                          class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button whitespace-nowrap"
+                        >
+                          Save Changes
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div id="security" class="bg-white rounded shadow mb-6">
+                  <div class="px-6 py-4 border-b">
+                    <h2 class="text-lg font-medium text-gray-900">Security</h2>
+                    <p class="mt-1 text-sm text-gray-500">
+                      Configure security settings and policies
+                    </p>
+                  </div>
+                  <div class="p-6">
+                    <div class="space-y-6">
+                      <!-- Password Policy -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-3"
+                          >Password Policy</label
+                        >
+                        <div class="space-y-4">
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Minimum Length</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Minimum number of characters required</span
+                              >
+                            </div>
+                            <div class="w-20">
+                              <input
+                                type="number"
+                                min="6"
+                                max="32"
+                                value="8"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm text-center"
+                              />
+                            </div>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Require Uppercase</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >At least one uppercase letter</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" checked />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Require Numbers</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >At least one number</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" checked />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Require Special Characters</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >At least one special character</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Password Expiry</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Force password change after days</span
+                              >
+                            </div>
+                            <div class="w-20">
+                              <input
+                                type="number"
+                                min="0"
+                                max="365"
+                                value="90"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm text-center"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Session Settings -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-3"
+                          >Session Settings</label
+                        >
+                        <div class="space-y-4">
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Session Timeout</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Automatically log out after inactivity
+                                (minutes)</span
+                              >
+                            </div>
+                            <div class="w-20">
+                              <input
+                                type="number"
+                                min="5"
+                                max="1440"
+                                value="30"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm text-center"
+                              />
+                            </div>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Remember Me Duration</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Keep users logged in for days</span
+                              >
+                            </div>
+                            <div class="w-20">
+                              <input
+                                type="number"
+                                min="1"
+                                max="30"
+                                value="14"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm text-center"
+                              />
+                            </div>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Concurrent Sessions</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Allow users to be logged in on multiple
+                                devices</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" checked />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Two-Factor Authentication -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-3"
+                          >Two-Factor Authentication (2FA)</label
+                        >
+                        <div class="space-y-4">
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Enable 2FA</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Allow users to set up 2FA for their
+                                accounts</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" checked />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Require 2FA for Admins</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Force administrators to use 2FA</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" checked />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Require 2FA for All Users</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Force all users to set up 2FA</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- IP Restrictions -->
+                      <div>
+                        <div class="flex items-center justify-between mb-3">
+                          <label class="block text-sm font-medium text-gray-700"
+                            >IP Restrictions</label
+                          >
+                          <button
+                            class="text-xs text-primary hover:text-primary-dark"
+                          >
+                            <div
+                              class="w-4 h-4 flex items-center justify-center mr-1 inline-block"
+                            >
+                              <i class="ri-add-line"></i>
+                            </div>
+                            Add IP Range
+                          </button>
+                        </div>
+                        <div
+                          class="border border-gray-200 rounded-md overflow-hidden"
+                        >
+                          <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                              <tr>
+                                <th
+                                  scope="col"
+                                  class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                >
+                                  IP Range
+                                </th>
+                                <th
+                                  scope="col"
+                                  class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                >
+                                  Type
+                                </th>
+                                <th
+                                  scope="col"
+                                  class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                >
+                                  Description
+                                </th>
+                                <th
+                                  scope="col"
+                                  class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider"
+                                >
+                                  Actions
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                              <tr>
+                                <td
+                                  class="px-4 py-3 whitespace-nowrap text-sm text-gray-900"
+                                >
+                                  192.168.1.0/24
+                                </td>
+                                <td class="px-4 py-3 whitespace-nowrap">
+                                  <span
+                                    class="px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800"
+                                    >Whitelist</span
+                                  >
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-500">
+                                  Office network
+                                </td>
+                                <td
+                                  class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium"
+                                >
+                                  <button
+                                    class="text-primary hover:text-primary-dark"
+                                  >
+                                    Edit
+                                  </button>
+                                  <span class="mx-1 text-gray-300">|</span>
+                                  <button
+                                    class="text-red-500 hover:text-red-700"
+                                  >
+                                    Delete
+                                  </button>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td
+                                  class="px-4 py-3 whitespace-nowrap text-sm text-gray-900"
+                                >
+                                  10.0.0.0/8
+                                </td>
+                                <td class="px-4 py-3 whitespace-nowrap">
+                                  <span
+                                    class="px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800"
+                                    >Whitelist</span
+                                  >
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-500">
+                                  VPN network
+                                </td>
+                                <td
+                                  class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium"
+                                >
+                                  <button
+                                    class="text-primary hover:text-primary-dark"
+                                  >
+                                    Edit
+                                  </button>
+                                  <span class="mx-1 text-gray-300">|</span>
+                                  <button
+                                    class="text-red-500 hover:text-red-700"
+                                  >
+                                    Delete
+                                  </button>
+                                </td>
+                              </tr>
+                              <tr>
+                                <td
+                                  class="px-4 py-3 whitespace-nowrap text-sm text-gray-900"
+                                >
+                                  45.123.0.0/16
+                                </td>
+                                <td class="px-4 py-3 whitespace-nowrap">
+                                  <span
+                                    class="px-2 py-1 text-xs font-medium rounded-full bg-red-100 text-red-800"
+                                    >Blacklist</span
+                                  >
+                                </td>
+                                <td class="px-4 py-3 text-sm text-gray-500">
+                                  Known spam sources
+                                </td>
+                                <td
+                                  class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium"
+                                >
+                                  <button
+                                    class="text-primary hover:text-primary-dark"
+                                  >
+                                    Edit
+                                  </button>
+                                  <span class="mx-1 text-gray-300">|</span>
+                                  <button
+                                    class="text-red-500 hover:text-red-700"
+                                  >
+                                    Delete
+                                  </button>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+
+                      <!-- Save Button -->
+                      <div class="flex justify-end">
+                        <button
+                          class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button whitespace-nowrap"
+                        >
+                          Save Changes
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Notifications Settings -->
+                <div id="notifications" class="bg-white rounded shadow mb-6">
+                  <div class="px-6 py-4 border-b">
+                    <h2 class="text-lg font-medium text-gray-900">
+                      Notifications
+                    </h2>
+                    <p class="mt-1 text-sm text-gray-500">
+                      Configure email templates and notification preferences
+                    </p>
+                  </div>
+                  <div class="p-6">
+                    <div class="space-y-6">
+                      <!-- Email Settings -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-3"
+                          >Email Settings</label
+                        >
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                          <div>
+                            <label
+                              for="email-from"
+                              class="block text-sm text-gray-700 mb-1"
+                              >From Email Address</label
+                            >
+                            <input
+                              type="email"
+                              id="email-from"
+                              value="noreply@quizmasterpro.com"
+                              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
+                            />
+                          </div>
+                          <div>
+                            <label
+                              for="email-name"
+                              class="block text-sm text-gray-700 mb-1"
+                              >From Name</label
+                            >
+                            <input
+                              type="text"
+                              id="email-name"
+                              value="QuizMaster Pro"
+                              class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Email Templates -->
+                      <div>
+                        <div class="flex items-center justify-between mb-3">
+                          <label class="block text-sm font-medium text-gray-700"
+                            >Email Templates</label
+                          >
+                          <div class="flex items-center space-x-2">
+                            <button
+                              class="text-xs text-primary hover:text-primary-dark"
+                            >
+                              <div
+                                class="w-4 h-4 flex items-center justify-center mr-1 inline-block"
+                              >
+                                <i class="ri-add-line"></i>
+                              </div>
+                              New Template
+                            </button>
+                            <button
+                              class="text-xs text-primary hover:text-primary-dark"
+                            >
+                              <div
+                                class="w-4 h-4 flex items-center justify-center mr-1 inline-block"
+                              >
+                                <i class="ri-folder-line"></i>
+                              </div>
+                              Template Library
+                            </button>
+                          </div>
+                        </div>
+                        <div
+                          class="border border-gray-200 rounded-md overflow-hidden"
+                        >
+                          <div class="bg-gray-50 px-4 py-3 border-b">
+                            <div class="flex items-center">
+                              <div
+                                class="w-5 h-5 flex items-center justify-center mr-2 text-gray-500"
+                              >
+                                <i class="ri-search-line"></i>
+                              </div>
+                              <input
+                                type="text"
+                                placeholder="Search templates"
+                                class="border-none bg-transparent focus:outline-none focus:ring-0 text-sm w-full"
+                              />
+                            </div>
+                          </div>
+                          <div
+                            class="max-h-64 overflow-y-auto custom-scrollbar"
+                          >
+                            <ul class="divide-y divide-gray-200">
+                              <li
+                                class="px-4 py-3 hover:bg-gray-50 cursor-pointer"
+                              >
+                                <div class="flex items-center justify-between">
+                                  <div>
+                                    <h4
+                                      class="text-sm font-medium text-gray-900"
+                                    >
+                                      Welcome Email
+                                    </h4>
+                                    <p class="text-xs text-gray-500 mt-1">
+                                      Sent to new users upon registration
+                                    </p>
+                                  </div>
+                                  <div class="flex items-center">
+                                    <button
+                                      class="p-1 text-gray-500 hover:text-gray-700"
+                                    >
+                                      <div
+                                        class="w-5 h-5 flex items-center justify-center"
+                                      >
+                                        <i class="ri-eye-line"></i>
+                                      </div>
+                                    </button>
+                                    <button
+                                      class="p-1 text-gray-500 hover:text-gray-700"
+                                    >
+                                      <div
+                                        class="w-5 h-5 flex items-center justify-center"
+                                      >
+                                        <i class="ri-pencil-line"></i>
+                                      </div>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li
+                                class="px-4 py-3 hover:bg-gray-50 cursor-pointer"
+                              >
+                                <div class="flex items-center justify-between">
+                                  <div>
+                                    <h4
+                                      class="text-sm font-medium text-gray-900"
+                                    >
+                                      Password Reset
+                                    </h4>
+                                    <p class="text-xs text-gray-500 mt-1">
+                                      Sent when a user requests a password reset
+                                    </p>
+                                  </div>
+                                  <div class="flex items-center">
+                                    <button
+                                      class="p-1 text-gray-500 hover:text-gray-700"
+                                    >
+                                      <div
+                                        class="w-5 h-5 flex items-center justify-center"
+                                      >
+                                        <i class="ri-eye-line"></i>
+                                      </div>
+                                    </button>
+                                    <button
+                                      class="p-1 text-gray-500 hover:text-gray-700"
+                                    >
+                                      <div
+                                        class="w-5 h-5 flex items-center justify-center"
+                                      >
+                                        <i class="ri-pencil-line"></i>
+                                      </div>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li
+                                class="px-4 py-3 hover:bg-gray-50 cursor-pointer"
+                              >
+                                <div class="flex items-center justify-between">
+                                  <div>
+                                    <h4
+                                      class="text-sm font-medium text-gray-900"
+                                    >
+                                      Quiz Invitation
+                                    </h4>
+                                    <p class="text-xs text-gray-500 mt-1">
+                                      Sent when a user is invited to take a quiz
+                                    </p>
+                                  </div>
+                                  <div class="flex items-center">
+                                    <button
+                                      class="p-1 text-gray-500 hover:text-gray-700"
+                                    >
+                                      <div
+                                        class="w-5 h-5 flex items-center justify-center"
+                                      >
+                                        <i class="ri-eye-line"></i>
+                                      </div>
+                                    </button>
+                                    <button
+                                      class="p-1 text-gray-500 hover:text-gray-700"
+                                    >
+                                      <div
+                                        class="w-5 h-5 flex items-center justify-center"
+                                      >
+                                        <i class="ri-pencil-line"></i>
+                                      </div>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li
+                                class="px-4 py-3 hover:bg-gray-50 cursor-pointer"
+                              >
+                                <div class="flex items-center justify-between">
+                                  <div>
+                                    <h4
+                                      class="text-sm font-medium text-gray-900"
+                                    >
+                                      Quiz Results
+                                    </h4>
+                                    <p class="text-xs text-gray-500 mt-1">
+                                      Sent after a user completes a quiz
+                                    </p>
+                                  </div>
+                                  <div class="flex items-center">
+                                    <button
+                                      class="p-1 text-gray-500 hover:text-gray-700"
+                                    >
+                                      <div
+                                        class="w-5 h-5 flex items-center justify-center"
+                                      >
+                                        <i class="ri-eye-line"></i>
+                                      </div>
+                                    </button>
+                                    <button
+                                      class="p-1 text-gray-500 hover:text-gray-700"
+                                    >
+                                      <div
+                                        class="w-5 h-5 flex items-center justify-center"
+                                      >
+                                        <i class="ri-pencil-line"></i>
+                                      </div>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                              <li
+                                class="px-4 py-3 hover:bg-gray-50 cursor-pointer"
+                              >
+                                <div class="flex items-center justify-between">
+                                  <div>
+                                    <h4
+                                      class="text-sm font-medium text-gray-900"
+                                    >
+                                      Account Verification
+                                    </h4>
+                                    <p class="text-xs text-gray-500 mt-1">
+                                      Sent to verify user email addresses
+                                    </p>
+                                  </div>
+                                  <div class="flex items-center">
+                                    <button
+                                      class="p-1 text-gray-500 hover:text-gray-700"
+                                    >
+                                      <div
+                                        class="w-5 h-5 flex items-center justify-center"
+                                      >
+                                        <i class="ri-eye-line"></i>
+                                      </div>
+                                    </button>
+                                    <button
+                                      class="p-1 text-gray-500 hover:text-gray-700"
+                                    >
+                                      <div
+                                        class="w-5 h-5 flex items-center justify-center"
+                                      >
+                                        <i class="ri-pencil-line"></i>
+                                      </div>
+                                    </button>
+                                  </div>
+                                </div>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                      <!-- Notification Preferences -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-3"
+                          >Notification Preferences</label
+                        >
+                        <div class="space-y-4">
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >User Registration</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Notify administrators when new users
+                                register</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" checked />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Quiz Completion</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Notify quiz creators when users complete their
+                                quizzes</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" checked />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >System Updates</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Notify administrators about system
+                                updates</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" checked />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                          <div class="flex items-center justify-between">
+                            <div>
+                              <span class="block text-sm text-gray-700"
+                                >Security Alerts</span
+                              >
+                              <span class="block text-xs text-gray-500"
+                                >Notify administrators about security-related
+                                events</span
+                              >
+                            </div>
+                            <label class="toggle-switch">
+                              <input type="checkbox" checked />
+                              <span class="toggle-slider"></span>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Save Button -->
+                      <div class="flex justify-end">
+                        <button
+                          class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary !rounded-button whitespace-nowrap"
+                        >
+                          Save Changes
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Integrations Settings -->
+                <div id="integrations" class="bg-white rounded shadow mb-6">
+                  <div class="px-6 py-4 border-b">
+                    <h2 class="text-lg font-medium text-gray-900">
+                      Integrations
+                    </h2>
+                    <p class="mt-1 text-sm text-gray-500">
+                      Connect with third-party services and APIs
+                    </p>
+                  </div>
+                  <div class="p-6">
+                    <div class="space-y-6">
+                      <!-- Authentication Providers -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-3"
+                          >Authentication Providers</label
+                        >
+                        <div class="space-y-4">
+                          <div
+                            class="flex items-center justify-between p-4 border border-gray-200 rounded-md"
+                          >
+                            <div class="flex items-center">
+                              <div
+                                class="w-8 h-8 flex items-center justify-center rounded-md bg-blue-500 bg-opacity-10 text-blue-500 mr-3"
+                              >
+                                <i class="ri-google-fill"></i>
+                              </div>
+                              <div>
+                                <h4 class="text-sm font-medium text-gray-900">
+                                  Google
+                                </h4>
+                                <p class="text-xs text-gray-500">
+                                  Allow users to sign in with Google
+                                </p>
+                              </div>
+                            </div>
+                            <div class="flex items-center">
+                              <span
+                                class="px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800 mr-3"
+                                >Connected</span
+                              >
+                              <button
+                                class="text-sm text-primary hover:text-primary-dark"
+                              >
+                                Configure
+                              </button>
+                            </div>
+                          </div>
+                          <div
+                            class="flex items-center justify-between p-4 border border-gray-200 rounded-md"
+                          >
+                            <div class="flex items-center">
+                              <div
+                                class="w-8 h-8 flex items-center justify-center rounded-md bg-blue-600 bg-opacity-10 text-blue-600 mr-3"
+                              >
+                                <i class="ri-microsoft-fill"></i>
+                              </div>
+                              <div>
+                                <h4 class="text-sm font-medium text-gray-900">
+                                  Microsoft
+                                </h4>
+                                <p class="text-xs text-gray-500">
+                                  Allow users to sign in with Microsoft
+                                </p>
+                              </div>
+                            </div>
+                            <div>
+                              <button
+                                class="text-sm text-primary hover:text-primary-dark"
+                              >
+                                Connect
+                              </button>
+                            </div>
+                          </div>
+                          <div
+                            class="flex items-center justify-between p-4 border border-gray-200 rounded-md"
+                          >
+                            <div class="flex items-center">
+                              <div
+                                class="w-8 h-8 flex items-center justify-center rounded-md bg-blue-700 bg-opacity-10 text-blue-700 mr-3"
+                              >
+                                <i class="ri-facebook-fill"></i>
+                              </div>
+                              <div>
+                                <h4 class="text-sm font-medium text-gray-900">
+                                  Facebook
+                                </h4>
+                                <p class="text-xs text-gray-500">
+                                  Allow users to sign in with Facebook
+                                </p>
+                              </div>
+                            </div>
+                            <div>
+                              <button
+                                class="text-sm text-primary hover:text-primary-dark"
+                              >
+                                Connect
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- API Integrations -->
+                      <div>
+                        <label
+                          class="block text-sm font-medium text-gray-700 mb-3"
+                          >API Integrations</label
+                        >
+                        <div class="space-y-4">
+                          <div
+                            class="flex items-center justify-between p-4 border border-gray-200 rounded-md"
+                          >
+                            <div class="flex items-center">
+                              <div
+                                class="w-8 h-8 flex items-center justify-center rounded-md bg-purple-500 bg-opacity-10 text-purple-500 mr-3"
+                              >
+                                <i class="ri-slack-fill"></i>
+                              </div>
+                              <div>
+                                <h4 class="text-sm font-medium text-gray-900">
+                                  Slack
+                                </h4>
+                                <p class="text-xs text-gray-500">
+                                  Send notifications to Slack channels
+                                </p>
+                              </div>
+                            </div>
+                            <div class="flex items-center">
+                              <span
+                                class="px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800 mr-3"
+                                >Connected</span
+                              >
+                              <button
+                                class="text-sm text-primary hover:text-primary-dark"
+                              >
+                                Configure
+                              </button>
+                            </div>
+                          </div>
+                          <div
+                            class="flex items-center justify-between p-4 border border-gray-200 rounded-md"
+                          >
+                            <div class="flex items-center">
+                              <div
+                                class="w-8 h-8 flex items-center justify-center rounded-md bg-blue-500 bg-opacity-10 text-blue-500 mr-3"
+                              >
+                                <i class="ri-mail-fill"></i>
+                              </div>
+                              <div></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

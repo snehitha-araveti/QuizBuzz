@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuizMaster - Test Your Knowledge</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6366f1",
+              secondary: "#10b981",
+            },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 8px;
+        color: white;
+        font-size: 20px;
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+      }
+    </style>
+    <style>
+      :where([class^="ri-"])::before {
+        content: "\f3c2";
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-float {
+        animation: float 3s ease-in-out infinite;
+      }
+      .animate-fadeInUp {
+        animation: fadeInUp 0.5s ease-out forwards;
+      }
+      .font-poppins {
+        font-family: "Poppins", sans-serif;
+      }
+    </style>
+  </head>
+  <body
+    class="font-poppins bg-gray-900 bg-fixed bg-cover bg-center min-h-screen"
+  >
+    <nav
+      class="fixed w-full bg-gray-800/90 backdrop-blur-md z-50 shadow-lg border-b border-gray-700"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <div class="flex items-center">
+              <div class="logo-icon">
+                <i class="ri-lightbulb-flash-fill"></i>
+              </div>
+              <span class="text-2xl font-['Pacifico'] text-white"
+                >QuizBuzz</span
+              >
+            </div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <a href="login.html"
+              ><button
+                class="px-4 py-2 text-sm font-medium text-gray-300 hover:text-primary transition-colors duration-200 cursor-pointer"
+              >
+                Login
+              </button></a
+            >
+            <a href="signin.html"
+              ><button
+                class="px-4 py-2 text-sm font-medium text-white bg-primary hover:bg-primary/90 transition-all duration-200 !rounded-button cursor-pointer whitespace-nowrap shadow-lg shadow-primary/20"
+              >
+                Sign Up
+              </button></a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+    <main class="pt-16">
+      <section class="relative overflow-hidden bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 animate-fadeInUp">
+              <h1 class="text-5xl font-bold text-white leading-tight">
+                Challenge Your Mind, <br />
+                <span class="text-primary">Expand Your Knowledge</span>
+              </h1>
+              <p class="text-lg text-gray-300">
+                Join millions of learners worldwide in our interactive quiz
+                platform. Test your knowledge across various subjects, compete
+                with friends, and track your progress.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <form action="categorie.html">
+                  <button
+                    class="px-8 py-4 text-lg font-semibold text-white bg-primary hover:bg-primary/90 transform hover:scale-105 transition-all duration-200 shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 !rounded-button cursor-pointer whitespace-nowrap"
+                  >
+                    Start Quiz Now
+                  </button>
+                </form>
+
+                <button
+                  class="px-8 py-4 text-lg font-semibold text-primary border-2 border-primary hover:bg-primary/10 transform hover:scale-105 transition-all duration-200 !rounded-button cursor-pointer whitespace-nowrap"
+                >
+                  Learn More
+                </button>
+              </div>
+            </div>
+            <div class="relative animate-float">
+              <img
+                src="https://public.readdy.ai/ai/img_res/6d953cce5acf14ee8bdc0b0625262f03.jpg"
+                alt="Quiz Illustration"
+                class="w-full h-auto rounded-3xl shadow-2xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-24 bg-gray-800/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16 animate-fadeInUp">
+            <h2 class="text-3xl font-bold text-white mb-4">
+              Why Choose Our Platform?
+            </h2>
+            <p class="text-lg text-gray-300">
+              Experience the most engaging way to learn and test your knowledge
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div
+              class="p-8 rounded-xl bg-gray-700/80 shadow-lg hover:shadow-xl transition-shadow duration-200 animate-fadeInUp border border-gray-600"
+              style="animation-delay: 0.2s"
+            >
+              <div
+                class="w-12 h-12 flex items-center justify-center bg-primary/20 rounded-full mb-6 shadow-lg shadow-primary/20"
+              >
+                <i class="ri-brain-line text-2xl text-primary"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-4">
+                Smart Learning
+              </h3>
+              <p class="text-gray-300">
+                Adaptive questions that match your skill level and help you
+                improve faster
+              </p>
+            </div>
+            <div
+              class="p-8 rounded-xl bg-gray-700/80 shadow-lg hover:shadow-xl transition-shadow duration-200 animate-fadeInUp border border-gray-600"
+              style="animation-delay: 0.4s"
+            >
+              <div
+                class="w-12 h-12 flex items-center justify-center bg-primary/20 rounded-full mb-6 shadow-lg shadow-primary/20"
+              >
+                <i class="ri-group-line text-2xl text-primary"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-4">
+                Social Learning
+              </h3>
+              <p class="text-gray-300">
+                Compete with friends and join global leaderboards to stay
+                motivated
+              </p>
+            </div>
+            <div
+              class="p-8 rounded-xl bg-gray-700/80 shadow-lg hover:shadow-xl transition-shadow duration-200 animate-fadeInUp border border-gray-600"
+              style="animation-delay: 0.6s"
+            >
+              <div
+                class="w-12 h-12 flex items-center justify-center bg-primary/20 rounded-full mb-6 shadow-lg shadow-primary/20"
+              >
+                <i class="ri-medal-line text-2xl text-primary"></i>
+              </div>
+              <h3 class="text-xl font-semibold text-white mb-4">
+                Track Progress
+              </h3>
+              <p class="text-gray-300">
+                Detailed analytics and insights to help you understand your
+                improvement
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-24 bg-gray-900 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16 animate-fadeInUp">
+            <h2 class="text-3xl font-bold text-white mb-4">
+              Popular Quiz Categories
+            </h2>
+            <p class="text-lg text-gray-300">
+              Choose from thousands of quizzes across various categories
+            </p>
+          </div>
+          <div class="grid md:grid-cols-4 gap-6">
+            <div
+              class="group relative overflow-hidden rounded-xl animate-fadeInUp cursor-pointer shadow-lg shadow-primary/10 border border-gray-700"
+              style="animation-delay: 0.2s"
+            >
+              <img
+                src="https://public.readdy.ai/ai/img_res/ec164764895b4b742d1201b2b5b4548c.jpg"
+                alt="Science"
+                class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"
+              >
+                <h3 class="text-xl font-semibold text-white">Science</h3>
+              </div>
+            </div>
+            <div
+              class="group relative overflow-hidden rounded-xl animate-fadeInUp cursor-pointer shadow-lg shadow-primary/10 border border-gray-700"
+              style="animation-delay: 0.4s"
+            >
+              <img
+                src="https://public.readdy.ai/ai/img_res/94f8266d22c6a504124ebda9d08041f6.jpg"
+                alt="History"
+                class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"
+              >
+                <h3 class="text-xl font-semibold text-white">History</h3>
+              </div>
+            </div>
+            <div
+              class="group relative overflow-hidden rounded-xl animate-fadeInUp cursor-pointer shadow-lg shadow-primary/10 border border-gray-700"
+              style="animation-delay: 0.6s"
+            >
+              <img
+                src="https://public.readdy.ai/ai/img_res/85fc3aadb8f20b241bb17aa3e63efaad.jpg"
+                alt="Mathematics"
+                class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"
+              >
+                <h3 class="text-xl font-semibold text-white">Mathematics</h3>
+              </div>
+            </div>
+            <div
+              class="group relative overflow-hidden rounded-xl animate-fadeInUp cursor-pointer shadow-lg shadow-primary/10 border border-gray-700"
+              style="animation-delay: 0.8s"
+            >
+              <img
+                src="https://public.readdy.ai/ai/img_res/5542c950b9cb7b7121b5bd4e90792a9d.jpg"
+                alt="Literature"
+                class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6"
+              >
+                <h3 class="text-xl font-semibold text-white">Literature</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="py-24 bg-gray-800/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 animate-fadeInUp">
+              <h2 class="text-3xl font-bold text-white">
+                Ready to Start Your Journey?
+              </h2>
+              <p class="text-lg text-gray-300">
+                Join our community of over 1 million learners and start
+                improving your knowledge today.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <button
+                  class="px-8 py-4 text-lg font-semibold text-white bg-primary hover:bg-primary/90 transform hover:scale-105 transition-all duration-200 shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 !rounded-button cursor-pointer whitespace-nowrap"
+                >
+                  Create Free Account
+                </button>
+              </div>
+            </div>
+            <div class="relative animate-float">
+              <img
+                src="https://public.readdy.ai/ai/img_res/94a8a29056d92e938dff08537c6bfef9.jpg"
+                alt="Learning Together"
+                class="w-full h-auto rounded-3xl shadow-2xl border border-gray-700"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-gray-950 text-white py-12 border-t border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div>
+            <div class="flex items-center mb-4">
+              <div class="logo-icon">
+                <i class="ri-lightbulb-flash-fill"></i>
+              </div>
+              <span class="text-2xl font-['Pacifico'] text-white">logo</span>
+            </div>
+            <p class="text-gray-400">
+              Making learning fun and engaging through interactive quizzes.
+            </p>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4 text-primary">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="admin.html"
+                  class="text-gray-400 hover:text-primary transition-colors duration-200"
+                  >Admin Panel</a
+                >
+              </li>
+              <li>
+                <a
+                  href="about.html"
+                  class="text-gray-400 hover:text-primary transition-colors duration-200"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="settings.html"
+                  class="text-gray-400 hover:text-primary transition-colors duration-200"
+                  >How It Works</a
+                >
+              </li>
+              <li>
+                <a
+                  href="pricing.html"
+                  class="text-gray-400 hover:text-primary transition-colors duration-200"
+                  >Pricing</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-primary transition-colors duration-200"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4 text-primary">Legal</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="profile.html"
+                  class="text-gray-400 hover:text-primary transition-colors duration-200"
+                  >Profile</a
+                >
+              </li>
+              <li>
+                <a
+                  href="leaderboard.html"
+                  class="text-gray-400 hover:text-primary transition-colors duration-200"
+                  >Leaderboard</a
+                >
+              </li>
+              <li>
+                <a
+                  href="user-management.html"
+                  class="text-gray-400 hover:text-primary transition-colors duration-200"
+                  >user-management</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4 text-primary">Follow Us</h4>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 hover:bg-primary/20 transition-colors duration-200 border border-gray-700"
+              >
+                <i class="ri-twitter-x-line"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 hover:bg-primary/20 transition-colors duration-200 border border-gray-700"
+              >
+                <i class="ri-facebook-line"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-800 hover:bg-primary/20 transition-colors duration-200 border border-gray-700"
+              >
+                <i class="ri-instagram-line"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400"
+        >
+          <p>&copy; 2025 QuizMaster. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+              }
+            });
+          },
+          {
+            threshold: 0.1,
+          }
+        );
+        document.querySelectorAll(".animate-fadeInUp").forEach((el) => {
+          el.style.opacity = "0";
+          el.style.transform = "translateY(20px)";
+          observer.observe(el);
+        });
+      });
+    </script>
+  </body>
+</html>

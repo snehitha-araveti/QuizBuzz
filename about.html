@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | TaskMaster</title>
+    <!-- Prevent any potential meta redirects -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta http-equiv="refresh" content="0;url=javascript:void(0)" />
+
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#4f46e5", secondary: "#a78bfa" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <div class="logo-icon">
+      <i class="ri-lightbulb-flash-fill"></i>
+    </div>
+    <span class="text-2xl font-['Pacifico'] text-white">QuizBuzz</span>
+
+    <style>
+      :where([class^="ri-"])::before {
+        content: "\f3c2";
+      }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .animated-bg {
+        background: linear-gradient(-45deg, #28b15c, #43a6ba, #b24dab);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      @keyframes gradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.1);
+      }
+      .team-card:hover .team-overlay {
+        opacity: 1;
+      }
+      .team-card:hover img {
+        transform: scale(1.05);
+      }
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      .counter-item {
+        counter-reset: count 0;
+        animation: count-up 2s forwards;
+      }
+      @keyframes count-up {
+        from {
+          counter-increment: count 0;
+        }
+        to {
+          counter-increment: count var(--target-count);
+        }
+      }
+      .counter-item::after {
+        content: counter(count);
+      }
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 8px;
+        color: white;
+        font-size: 20px;
+        box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen text-gray-800">
+    <div class="animated-bg"></div>
+    <!-- Navigation -->
+    <header
+      class="sticky top-0 bg-white bg-opacity-90 backdrop-blur-sm z-50 shadow-sm"
+    >
+      <nav
+        class="container mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <div class="hidden md:flex items-center space-x-8">
+          <a
+            href="home.html"
+            class="text-gray-700 hover:text-primary transition"
+            >Home</a
+          >
+          <a href="about.html" class="text-primary font-medium">About</a>
+          <a
+            href="features.html"
+            class="text-gray-700 hover:text-primary transition"
+            >Features</a
+          >
+          <a
+            href="pricing.html"
+            class="text-gray-700 hover:text-primary transition"
+            >Pricing</a
+          >
+          <a
+            href="contact.html"
+            class="text-gray-700 hover:text-primary transition"
+            >Contact</a
+          >
+        </div>
+        <div class="flex items-center space-x-4">
+          <a
+            href="login.html"
+            class="px-5 py-2 text-primary border border-primary hover:bg-primary hover:text-white transition !rounded-button whitespace-nowrap"
+            >Log In</a
+          >
+          <a
+            href="Signuo.html"
+            class="px-5 py-2 bg-primary text-white hover:bg-primary/90 transition !rounded-button whitespace-nowrap"
+            >Sign Up</a
+          >
+        </div>
+        <button
+          class="md:hidden w-10 h-10 flex items-center justify-center text-gray-700"
+        >
+          <i class="ri-menu-line ri-lg"></i>
+        </button>
+      </nav>
+    </header>
+    <!-- Hero Section -->
+    <section class="py-20 relative overflow-hidden">
+      <div class="container mx-auto px-6">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1
+            class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight"
+          >
+            About Our Mission
+          </h1>
+          <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-3xl mx-auto">
+            We're building the future of productivity tools, helping teams
+            collaborate and achieve more together. Our journey started with a
+            simple idea and has grown into a platform trusted by thousands.
+          </p>
+          <div class="flex flex-wrap justify-center gap-8 mt-12">
+            <div class="text-center">
+              <div
+                class="text-4xl font-bold text-primary mb-2"
+                data-count="50000"
+              >
+                50,000+
+              </div>
+              <p class="text-gray-600">Active Users</p>
+            </div>
+            <div class="text-center">
+              <div
+                class="text-4xl font-bold text-primary mb-2"
+                data-count="120"
+              >
+                120+
+              </div>
+              <p class="text-gray-600">Countries</p>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-primary mb-2" data-count="99">
+                99%
+              </div>
+              <p class="text-gray-600">Uptime</p>
+            </div>
+            <div class="text-center">
+              <div class="text-4xl font-bold text-primary mb-2" data-count="4">
+                4.8
+              </div>
+              <p class="text-gray-600">Average Rating</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- App Purpose & Development -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl font-bold mb-10 text-center">Our Story</h2>
+          <div class="space-y-8">
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+              <div class="w-full md:w-1/3 rounded-lg overflow-hidden">
+                <img
+                  src="https://public.readdy.ai/ai/img_res/3f9b61755fa72be5ede47e0deacc9660.jpg"
+                  alt="Our beginnings"
+                  class="w-full h-auto object-cover"
+                />
+              </div>
+              <div class="w-full md:w-2/3">
+                <h3 class="text-xl font-semibold mb-3">The Beginning</h3>
+                <p class="text-gray-600 mb-4">
+                  In 2020, our founding team identified a critical gap in
+                  productivity tools. While there were many task managers and
+                  project tools available, none effectively combined simplicity
+                  with powerful collaboration features. We set out to build
+                  something different.
+                </p>
+                <p class="text-gray-600">
+                  Our first prototype was developed in just six weeks, and we
+                  launched our beta with a small group of 50 dedicated users who
+                  provided invaluable feedback.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col md:flex-row-reverse gap-8 items-center">
+              <div class="w-full md:w-1/3 rounded-lg overflow-hidden">
+                <img
+                  src="https://public.readdy.ai/ai/img_res/81285591325f2d0014cbee6eecb86f9f.jpg"
+                  alt="Development process"
+                  class="w-full h-auto object-cover"
+                />
+              </div>
+              <div class="w-full md:w-2/3">
+                <h3 class="text-xl font-semibold mb-3">Development Journey</h3>
+                <p class="text-gray-600 mb-4">
+                  Our development philosophy centers on user-focused design.
+                  Every feature goes through extensive testing and refinement
+                  before release. We've maintained a rapid two-week release
+                  cycle, allowing us to continuously improve based on real user
+                  feedback.
+                </p>
+                <p class="text-gray-600">
+                  The platform has evolved from a simple task manager to a
+                  comprehensive productivity suite with advanced collaboration
+                  tools, integrations, and analytics.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+              <div class="w-full md:w-1/3 rounded-lg overflow-hidden">
+                <img
+                  src="https://public.readdy.ai/ai/img_res/a4bc177f37da3e5aa0977faa243d170a.jpg"
+                  alt="Today and future"
+                  class="w-full h-auto object-cover"
+                />
+              </div>
+              <div class="w-full md:w-2/3">
+                <h3 class="text-xl font-semibold mb-3">Today & The Future</h3>
+                <p class="text-gray-600 mb-4">
+                  Today, we serve thousands of teams across 120+ countries. Our
+                  platform processes over 1 million tasks daily and has become
+                  an essential tool for businesses ranging from startups to
+                  Fortune 500 companies.
+                </p>
+                <p class="text-gray-600">
+                  Looking ahead, we're investing heavily in AI-powered features,
+                  enhanced analytics, and deeper integrations with the tools
+                  teams already use. Our mission remains unchanged: to help
+                  teams work better together.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Features List -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-12 text-center">Key Features</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div
+            class="bg-white p-8 rounded-lg shadow-sm feature-card transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6"
+            >
+              <i class="ri-task-line text-primary ri-lg"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Smart Task Management</h3>
+            <p class="text-gray-600">
+              Organize tasks with intelligent categorization, priority settings,
+              and automated workflows that adapt to your team's patterns.
+            </p>
+          </div>
+          <div
+            class="bg-white p-8 rounded-lg shadow-sm feature-card transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6"
+            >
+              <i class="ri-team-line text-primary ri-lg"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Real-time Collaboration</h3>
+            <p class="text-gray-600">
+              Work together seamlessly with live updates, shared workspaces, and
+              instant notifications when changes are made.
+            </p>
+          </div>
+          <div
+            class="bg-white p-8 rounded-lg shadow-sm feature-card transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6"
+            >
+              <i class="ri-calendar-line text-primary ri-lg"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Advanced Scheduling</h3>
+            <p class="text-gray-600">
+              Plan your work with intelligent calendars that integrate with your
+              existing tools and suggest optimal meeting times.
+            </p>
+          </div>
+          <div
+            class="bg-white p-8 rounded-lg shadow-sm feature-card transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6"
+            >
+              <i class="ri-bar-chart-line text-primary ri-lg"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Productivity Analytics</h3>
+            <p class="text-gray-600">
+              Gain insights into team performance with detailed reports, trend
+              analysis, and personalized productivity recommendations.
+            </p>
+          </div>
+          <div
+            class="bg-white p-8 rounded-lg shadow-sm feature-card transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6"
+            >
+              <i class="ri-plug-line text-primary ri-lg"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Seamless Integrations</h3>
+            <p class="text-gray-600">
+              Connect with over 100+ tools including Slack, Google Workspace,
+              Microsoft 365, Zoom, and more for a unified workflow.
+            </p>
+          </div>
+          <div
+            class="bg-white p-8 rounded-lg shadow-sm feature-card transition-all duration-300"
+          >
+            <div
+              class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6"
+            >
+              <i class="ri-shield-check-line text-primary ri-lg"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">
+              Enterprise-grade Security
+            </h3>
+            <p class="text-gray-600">
+              Rest easy with SOC 2 compliance, end-to-end encryption, and
+              advanced permission controls to protect sensitive data.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Developer Testimonials -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-12 text-center">
+          Developer Testimonials
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="bg-gray-50 p-8 rounded-lg">
+            <div class="flex items-center mb-6">
+              <div class="w-14 h-14 rounded-full overflow-hidden mr-4">
+                <img
+                  src="https://public.readdy.ai/ai/img_res/e2bb7d9498c88930c7ef4fb4c1b504ec.jpg"
+                  alt="Michael Chen"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <h4 class="font-semibold">Michael Chen</h4>
+                <p class="text-sm text-gray-500">Lead Frontend Developer</p>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "Building our component system from scratch was challenging but
+              incredibly rewarding. We focused on accessibility and performance
+              from day one, which has paid dividends as we've scaled. I'm
+              particularly proud of our animation system that maintains 60fps
+              even on lower-end devices."
+            </p>
+          </div>
+          <div class="bg-gray-50 p-8 rounded-lg">
+            <div class="flex items-center mb-6">
+              <div class="w-14 h-14 rounded-full overflow-hidden mr-4">
+                <img
+                  src="https://public.readdy.ai/ai/img_res/35e4dcb6d349c2f0b635fcea1eb604de.jpg"
+                  alt="Sophia Williams"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <h4 class="font-semibold">Sophia Williams</h4>
+                <p class="text-sm text-gray-500">Backend Architect</p>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "Our microservices architecture allows us to scale individual
+              components as needed. We've maintained 99.99% uptime over the past
+              year while handling a 300% increase in traffic. The real-time
+              collaboration features were particularly complex to implement, but
+              the user feedback has made it all worthwhile."
+            </p>
+          </div>
+          <div class="bg-gray-50 p-8 rounded-lg">
+            <div class="flex items-center mb-6">
+              <div class="w-14 h-14 rounded-full overflow-hidden mr-4">
+                <img
+                  src="https://public.readdy.ai/ai/img_res/310822de67bd8330887a03deff810cc9.jpg"
+                  alt="David Rodriguez"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div>
+                <h4 class="font-semibold">David Rodriguez</h4>
+                <p class="text-sm text-gray-500">DevOps Engineer</p>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "Our CI/CD pipeline deploys updates in under 10 minutes with zero
+              downtime. We've automated 95% of our infrastructure management,
+              which lets our developers focus on building features rather than
+              maintaining systems. The containerized approach has been key to
+              our reliability."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Developer Credits -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-12 text-center">Meet Our Team</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm">
+            <div class="relative overflow-hidden">
+              <img
+                src="https://public.readdy.ai/ai/img_res/7bb9959e25e21fffd080b59f0b983869.jpg"
+                alt="Emma Richardson"
+                class="w-full h-64 object-cover object-top transition-transform duration-300"
+              />
+              <div
+                class="team-overlay absolute inset-0 bg-primary bg-opacity-80 flex items-center justify-center opacity-0 transition-opacity duration-300"
+              >
+                <div class="flex space-x-4">
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-linkedin-fill"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-twitter-fill"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-github-fill"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-semibold text-lg">Emma Richardson</h3>
+              <p class="text-gray-500 mb-3">Founder & CEO</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >Leadership</span
+                >
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >Product Strategy</span
+                >
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >UX Design</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm">
+            <div class="relative overflow-hidden">
+              <img
+                src="https://public.readdy.ai/ai/img_res/d0f54f6ef6b8e53022232e66dac1ff29.jpg"
+                alt="Raj Patel"
+                class="w-full h-64 object-cover object-top transition-transform duration-300"
+              />
+              <div
+                class="team-overlay absolute inset-0 bg-primary bg-opacity-80 flex items-center justify-center opacity-0 transition-opacity duration-300"
+              >
+                <div class="flex space-x-4">
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-linkedin-fill"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-twitter-fill"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-github-fill"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-semibold text-lg">Raj Patel</h3>
+              <p class="text-gray-500 mb-3">CTO</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >Architecture</span
+                >
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >Cloud Infrastructure</span
+                >
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >AI/ML</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm">
+            <div class="relative overflow-hidden">
+              <img
+                src="https://public.readdy.ai/ai/img_res/8913384975b3888f56d71bd828b85952.jpg"
+                alt="Jin Lee"
+                class="w-full h-64 object-cover object-top transition-transform duration-300"
+              />
+              <div
+                class="team-overlay absolute inset-0 bg-primary bg-opacity-80 flex items-center justify-center opacity-0 transition-opacity duration-300"
+              >
+                <div class="flex space-x-4">
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-linkedin-fill"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-twitter-fill"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-dribbble-fill"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-semibold text-lg">Jin Lee</h3>
+              <p class="text-gray-500 mb-3">Lead Product Designer</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >UI/UX</span
+                >
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >Design Systems</span
+                >
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >User Research</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="team-card bg-white rounded-lg overflow-hidden shadow-sm">
+            <div class="relative overflow-hidden">
+              <img
+                src="https://public.readdy.ai/ai/img_res/e840687e4fdf110d055e3bacc4f6ea5d.jpg"
+                alt="Carlos Mendez"
+                class="w-full h-64 object-cover object-top transition-transform duration-300"
+              />
+              <div
+                class="team-overlay absolute inset-0 bg-primary bg-opacity-80 flex items-center justify-center opacity-0 transition-opacity duration-300"
+              >
+                <div class="flex space-x-4">
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-linkedin-fill"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-twitter-fill"></i>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-primary"
+                  >
+                    <i class="ri-github-fill"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="font-semibold text-lg">Carlos Mendez</h3>
+              <p class="text-gray-500 mb-3">Lead Backend Engineer</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >Microservices</span
+                >
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >Database Design</span
+                >
+                <span class="text-xs bg-gray-100 px-2 py-1 rounded-full"
+                  >API Development</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Report a Bug Section -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-6">
+        <div class="max-w-3xl mx-auto bg-gray-50 rounded-lg p-8 md:p-12">
+          <div class="text-center mb-8">
+            <div
+              class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i class="ri-bug-line text-primary ri-xl"></i>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Found a Bug?</h2>
+            <p class="text-gray-600">
+              Help us improve by reporting any issues you encounter. Our
+              development team will address it promptly.
+            </p>
+          </div>
+          <form class="space-y-6">
+            <div>
+              <label
+                for="name"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Your Name</label
+              >
+              <input
+                type="text"
+                id="name"
+                class="w-full px-4 py-3 rounded border-none bg-white shadow-sm focus:ring-2 focus:ring-primary focus:outline-none"
+                placeholder="John Smith"
+              />
+            </div>
+            <div>
+              <label
+                for="email"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Email Address</label
+              >
+              <input
+                type="email"
+                id="email"
+                class="w-full px-4 py-3 rounded border-none bg-white shadow-sm focus:ring-2 focus:ring-primary focus:outline-none"
+                placeholder="john@example.com"
+              />
+            </div>
+            <div>
+              <label
+                for="bugType"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Issue Type</label
+              >
+              <div class="relative">
+                <select
+                  id="bugType"
+                  class="w-full px-4 py-3 rounded border-none bg-white shadow-sm focus:ring-2 focus:ring-primary focus:outline-none appearance-none pr-8"
+                >
+                  <option value="" disabled selected>Select issue type</option>
+                  <option value="ui">UI/Design Issue</option>
+                  <option value="functionality">Functionality Problem</option>
+                  <option value="performance">Performance Issue</option>
+                  <option value="crash">App Crash</option>
+                  <option value="other">Other</option>
+                </select>
+                <div
+                  class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none"
+                >
+                  <i class="ri-arrow-down-s-line text-gray-400"></i>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label
+                for="description"
+                class="block text-sm font-medium text-gray-700 mb-1"
+                >Description</label
+              >
+              <textarea
+                id="description"
+                rows="5"
+                class="w-full px-4 py-3 rounded border-none bg-white shadow-sm focus:ring-2 focus:ring-primary focus:outline-none"
+                placeholder="Please describe the issue in detail. Include steps to reproduce if possible."
+              ></textarea>
+            </div>
+            <div class="flex items-center">
+              <div
+                class="relative inline-block w-10 mr-2 align-middle select-none"
+              >
+                <input
+                  type="checkbox"
+                  id="urgent"
+                  class="opacity-0 absolute h-6 w-10"
+                />
+                <div
+                  class="bg-gray-300 rounded-full h-6 w-10 transition-colors duration-200 ease-in-out"
+                ></div>
+                <div
+                  class="toggle-dot absolute w-4 h-4 bg-white rounded-full shadow inset-y-1 left-1 transition-transform duration-200 ease-in-out"
+                ></div>
+              </div>
+              <label for="urgent" class="text-sm text-gray-700"
+                >Mark as urgent</label
+              >
+            </div>
+            <button
+              type="submit"
+              class="w-full py-3 bg-primary text-white rounded hover:bg-primary/90 transition !rounded-button whitespace-nowrap"
+            >
+              Submit Bug Report
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+      <div class="container mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <a
+              href="#"
+              class="text-3xl font-['Pacifico'] text-white mb-4 inline-block"
+              >QuizBuzz</a
+            >
+            <p class="text-gray-400 mb-4">
+              Empowering teams to achieve more together through innovative
+              productivity tools.
+            </p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-400 hover:text-white transition">
+                <i class="ri-twitter-fill ri-lg"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition">
+                <i class="ri-facebook-fill ri-lg"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition">
+                <i class="ri-instagram-fill ri-lg"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white transition">
+                <i class="ri-linkedin-fill ri-lg"></i>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Product</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="features.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >Features</a
+                >
+              </li>
+              <li>
+                <a
+                  href="pricing.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >Pricing</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white transition"
+                  >Integrations</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white transition"
+                  >Changelog</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white transition"
+                  >Roadmap</a
+                >
+              </li>
+            </ul>
+          </div>
+          <button onclick="navigateToPage()">features</button>
+
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Company</h4>
+            <ul class="space-y-2">
+              <li>
+                <a
+                  href="about.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >About</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white transition"
+                  >Blog</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white transition"
+                  >Careers</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white transition"
+                  >Press</a
+                >
+              </li>
+              <li>
+                <a
+                  href="contact.html"
+                  class="text-gray-400 hover:text-white transition"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Legal</h4>
+            <ul class="space-y-2">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white transition"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white transition"
+                  >Terms of Service</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white transition"
+                  >Cookie Policy</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white transition"
+                  >GDPR Compliance</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-white transition"
+                  >Security</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-gray-400 text-sm">
+            © 2025 TaskMaster. All rights reserved.
+          </p>
+          <div class="flex items-center space-x-4 mt-4 md:mt-0">
+            <i class="ri-visa-fill text-gray-400 ri-lg"></i>
+            <i class="ri-mastercard-fill text-gray-400 ri-lg"></i>
+            <i class="ri-paypal-fill text-gray-400 ri-lg"></i>
+            <i class="ri-apple-fill text-gray-400 ri-lg"></i>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // 3. Counter animation (original functionality)
+      const counters = document.querySelectorAll("[data-count]");
+      counters.forEach((counter) => {
+        const target = parseInt(counter.getAttribute("data-count"));
+        let count = 0;
+        const duration = 2000;
+        const increment = target / (duration / 16);
+
+        const updateCount = () => {
+          count += increment;
+          if (count < target) {
+            if (counter.textContent.includes("+")) {
+              counter.textContent = Math.ceil(count) + "+";
+            } else if (counter.textContent.includes("%")) {
+              counter.textContent = Math.ceil(count) + "%";
+            } else {
+              counter.textContent = Math.ceil(count);
+            }
+            requestAnimationFrame(updateCount);
+          } else {
+            if (counter.textContent.includes("+")) {
+              counter.textContent = target + "+";
+            } else if (counter.textContent.includes("%")) {
+              counter.textContent = target + "%";
+            } else {
+              counter.textContent = target;
+            }
+          }
+        };
+        updateCount();
+      });
+
+      // 4. Toggle switch (original functionality)
+      const toggleCheckbox = document.getElementById("urgent");
+      if (toggleCheckbox) {
+        const toggleDot = document.querySelector(".toggle-dot");
+        const toggleBg = toggleCheckbox.nextElementSibling;
+
+        toggleCheckbox.addEventListener("change", function () {
+          if (this.checked) {
+            toggleDot.classList.add("transform", "translate-x-4");
+            toggleBg.classList.remove("bg-gray-300");
+            toggleBg.classList.add("bg-primary");
+          } else {
+            toggleDot.classList.remove("transform", "translate-x-4");
+            toggleBg.classList.remove("bg-primary");
+            toggleBg.classList.add("bg-gray-300");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

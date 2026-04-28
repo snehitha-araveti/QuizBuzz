@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Export Results</title>
+    <!-- Required libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <button onclick="navigateToPage()">about page</button>
+
+    <style>
+      :root {
+        --bg-dark: #0f0f13;
+        --bg-darker: #0a0a0e;
+        --primary: #6366f1;
+        --primary-hover: #4f46e5;
+        --accent: #ec4899;
+        --text-main: #f8fafc;
+        --text-muted: #0ad149;
+        --card-bg: rgba(30, 30, 45, 0.8);
+        --card-border: rgba(255, 255, 255, 0.05);
+        --success: #09b4e9;
+        --danger: #1f57ef;
+        --warning: #c610decd;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Animated Background */
+      .bg-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        overflow: hidden;
+      }
+
+      .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: rgba(100, 150, 255, 0.5);
+        border-radius: 50%;
+        animation: float 15s infinite linear;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0) translateX(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-1000px) translateX(1000px);
+          opacity: 0;
+        }
+      }
+
+      .container {
+        background: rgba(30, 30, 40, 0.85);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 30px;
+        width: 80%;
+        max-width: 600px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #4a8cff;
+        text-shadow: 0 0 10px rgba(74, 140, 255, 0.3);
+      }
+
+      .results-container {
+        background: rgba(15, 15, 25, 0.6);
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .result-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .result-item .icon {
+        margin-right: 10px;
+        color: var(--primary);
+      }
+
+      .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .btn {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .btn-pdf {
+        background: var(--danger);
+        color: white;
+      }
+
+      .btn-csv {
+        background: var(--success);
+        color: white;
+      }
+
+      .btn-email {
+        background: var(--warning);
+        color: white;
+      }
+
+      .btn-print {
+        background: var(--text-muted);
+        color: white;
+      }
+
+      /* Modal styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 100;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background: #1e1e28;
+        padding: 30px;
+        border-radius: 10px;
+        width: 80%;
+        max-width: 400px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .close:hover {
+        color: white;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        background: #2d2d3a;
+        border: 1px solid #444;
+        border-radius: 5px;
+        color: white;
+      }
+
+      .submit-btn {
+        background: #4a8cff;
+        color: white;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        width: 100%;
+        transition: background 0.3s;
+      }
+
+      .submit-btn:hover {
+        background: #3a7cdf;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Animated Background -->
+    <div class="bg-animation" id="bg-animation"></div>
+
+    <div class="container">
+      <h1>Export Your Results</h1>
+
+      <div class="results-container" id="results-container">
+        <h2>Quiz Results</h2>
+        <div class="result-item">
+          <span class="icon">✓</span>
+          <span><strong>Score:</strong> 85%</span>
+        </div>
+        <div class="result-item">
+          <span class="icon">✓</span>
+          <span><strong>Correct Answers:</strong> 17/20</span>
+        </div>
+        <div class="result-item">
+          <span class="icon">⏱️</span>
+          <span><strong>Time Taken:</strong> 12:45</span>
+        </div>
+        <div class="detailed-results">
+          <h3>Question Breakdown:</h3>
+          <ul>
+            <li>Q1: Correct (0:45)</li>
+            <li>Q2: Correct (0:30)</li>
+            <li>Q3: Incorrect (1:15)</li>
+            <li>Q4: Correct (0:50)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-pdf" id="pdfBtn">
+          <span class="icon">📄</span>
+          Download as PDF
+        </button>
+        <button class="btn btn-csv" id="csvBtn">
+          <span class="icon">📊</span>
+          Export as CSV
+        </button>
+        <button class="btn btn-email" id="emailBtn">
+          <span class="icon">✉️</span>
+          Email Results
+        </button>
+        <button class="btn btn-print" id="printBtn">
+          <span class="icon">🖨️</span>
+          Print Results
+        </button>
+      </div>
+    </div>
+
+    <!-- Email Modal -->
+    <div id="emailModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Email Your Results</h2>
+        <form id="emailForm">
+          <div class="form-group">
+            <label for="email">Recipient Email:</label>
+            <input type="email" id="email" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" value="My Quiz Results" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea id="message" rows="4">
+Here are my quiz results. Check them out!</textarea
+            >
+          </div>
+          <button type="submit" class="submit-btn">Send Email</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Create animated background particles
+      function createParticles() {
+        const bgAnimation = document.getElementById("bg-animation");
+        const particleCount = 50;
+
+        for (let i = 0; i < particleCount; i++) {
+          const particle = document.createElement("div");
+          particle.classList.add("particle");
+
+          // Random properties
+          const posX = Math.random() * 100;
+          const posY = Math.random() * 100;
+          const size = Math.random() * 3 + 1;
+          const duration = Math.random() * 20 + 10;
+          const delay = Math.random() * 5;
+
+          particle.style.left = `${posX}%`;
+          particle.style.top = `${posY}%`;
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+          particle.style.animationDuration = `${duration}s`;
+          particle.style.animationDelay = `${delay}s`;
+
+          bgAnimation.appendChild(particle);
+        }
+      }
+
+      // Generate PDF function
+      function generatePDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        // Add title
+        doc.setFontSize(20);
+        doc.setTextColor(74, 140, 255);
+        doc.text("Quiz Results", 105, 20, { align: "center" });
+
+        // Add content
+        doc.setFontSize(12);
+        doc.setTextColor(0, 0, 0);
+        doc.text("Score: 85%", 20, 40);
+        doc.text("Correct Answers: 17/20", 20, 50);
+        doc.text("Time Taken: 12:45", 20, 60);
+
+        // Add questions
+        doc.setFontSize(14);
+        doc.setTextColor(74, 140, 255);
+        doc.text("Question Breakdown:", 20, 80);
+
+        doc.setFontSize(10);
+        doc.setTextColor(0, 0, 0);
+        doc.text("1. What is the capital of France? - Correct (0:45)", 20, 90);
+        doc.text("2. Chemical symbol for gold? - Correct (0:30)", 20, 100);
+        doc.text(
+          "3. Largest planet in our solar system? - Incorrect (1:15)",
+          20,
+          110
+        );
+        doc.text('4. Author of "1984"? - Correct (0:50)', 20, 120);
+
+        // Save the PDF
+        doc.save("quiz_results.pdf");
+      }
+
+      // Generate CSV function
+      function generateCSV() {
+        let csvContent = "data:text/csv;charset=utf-8,";
+
+        // Headers
+        csvContent += "Question,Status,Time Spent\n";
+
+        // Add data rows
+        csvContent += "What is the capital of France?,Correct,0:45\n";
+        csvContent += "Chemical symbol for gold?,Correct,0:30\n";
+        csvContent += "Largest planet in our solar system?,Incorrect,1:15\n";
+        csvContent += "Author of '1984'?,Correct,0:50\n";
+
+        // Add summary
+        csvContent += "\nSummary\n";
+        csvContent += "Score,85%\n";
+        csvContent += "Correct Answers,17/20\n";
+        csvContent += "Time Taken,12:45\n";
+
+        // Create download link
+        const encodedUri = encodeURI(csvContent);
+        const link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "quiz_results.csv");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      // Initialize when page loads
+      window.onload = function () {
+        createParticles();
+
+        // Modal functionality
+        const modal = document.getElementById("emailModal");
+        const btn = document.getElementById("emailBtn");
+        const span = document.getElementsByClassName("close")[0];
+
+        btn.onclick = function () {
+          modal.style.display = "flex";
+        };
+
+        span.onclick = function () {
+          modal.style.display = "none";
+        };
+
+        window.onclick = function (event) {
+          if (event.target == modal) {
+            modal.style.display = "none";
+          }
+        };
+
+        // Email form submission (simulated)
+        document.getElementById("emailForm").onsubmit = function (e) {
+          e.preventDefault();
+          alert("Email would be sent in a real implementation!");
+          modal.style.display = "none";
+          return false;
+        };
+
+        // PDF Export
+        document.getElementById("pdfBtn").onclick = generatePDF;
+
+        // CSV Export
+        document.getElementById("csvBtn").onclick = generateCSV;
+
+        // Print functionality
+        document.getElementById("printBtn").onclick = function () {
+          window.print();
+        };
+      };
+      function navigateToPage() {
+        window.location.href = "about.html";
+      }
+    </script>
+  </body>
+</html>

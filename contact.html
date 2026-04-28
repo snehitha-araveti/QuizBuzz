@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#6366f1", secondary: "#4f46e5" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+    <style>
+      :where([class^="ri-"])::before {
+        content: "\f3c2";
+      }
+
+      @keyframes gradientAnimation {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .animated-bg {
+        background: linear-gradient(-45deg, #1e1b4b, #312e81, #1e40af, #1e3a8a);
+        background-size: 400% 400%;
+        animation: gradientAnimation 15s ease infinite;
+      }
+
+      .chat-bubble {
+        transition: all 0.3s ease;
+      }
+
+      .chat-bubble:hover {
+        transform: scale(1.05);
+      }
+
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+
+      .form-input {
+        transition: all 0.3s ease;
+      }
+
+      .form-input:focus {
+        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5);
+      }
+
+      .social-icon {
+        transition: all 0.3s ease;
+      }
+
+      .social-icon:hover {
+        transform: translateY(-3px);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-900 text-white min-h-screen">
+    <!-- Header -->
+    <header
+      class="bg-gray-900/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50"
+    >
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center">
+            <a href="#" class="text-3xl font-['Pacifico'] text-white"
+              >QuizBuzz</a
+            >
+          </div>
+          <nav class="hidden md:flex space-x-8">
+            <a
+              href="home.html"
+              class="text-gray-300 hover:text-primary transition-colors"
+              >Home</a
+            >
+            <a
+              href="#"
+              class="text-gray-300 hover:text-primary transition-colors"
+              >Products</a
+            >
+            <a
+              href="about.html"
+              class="text-gray-300 hover:text-primary transition-colors"
+              >About</a
+            >
+            <a href="contact.html" class="text-white border-b-2 border-primary"
+              >Contact</a
+            >
+          </nav>
+          <div class="md:hidden w-10 h-10 flex items-center justify-center">
+            <button type="button" class="text-white">
+              <i class="ri-menu-line ri-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-16">
+      <!-- Hero Section -->
+      <section class="animated-bg py-20">
+        <div class="container mx-auto px-6">
+          <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Get in Touch</h1>
+            <p class="text-lg text-gray-300 mb-8">
+              We're here to help and answer any questions you might have. We
+              look forward to hearing from you.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="py-16">
+        <div class="container mx-auto px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- Contact Form -->
+            <div class="bg-gray-800 rounded-lg p-8 shadow-xl">
+              <h2 class="text-2xl font-bold mb-6">Send Us a Message</h2>
+              <form id="contactForm">
+                <div class="mb-6">
+                  <label
+                    for="name"
+                    class="block text-sm font-medium text-gray-400 mb-2"
+                    >Full Name</label
+                  >
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none w-10 h-full flex items-center justify-center"
+                    >
+                      <i class="ri-user-line text-gray-500"></i>
+                    </div>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      class="form-input w-full bg-gray-700 border-none text-white pl-10 py-3 rounded focus:ring-2 focus:ring-primary outline-none"
+                      placeholder="Enter your name"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label
+                    for="email"
+                    class="block text-sm font-medium text-gray-400 mb-2"
+                    >Email Address</label
+                  >
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none w-10 h-full flex items-center justify-center"
+                    >
+                      <i class="ri-mail-line text-gray-500"></i>
+                    </div>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      class="form-input w-full bg-gray-700 border-none text-white pl-10 py-3 rounded focus:ring-2 focus:ring-primary outline-none"
+                      placeholder="Enter your email"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label
+                    for="subject"
+                    class="block text-sm font-medium text-gray-400 mb-2"
+                    >Subject</label
+                  >
+                  <div class="relative">
+                    <div
+                      class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none w-10 h-full flex items-center justify-center"
+                    >
+                      <i class="ri-chat-1-line text-gray-500"></i>
+                    </div>
+                    <input
+                      type="text"
+                      id="subject"
+                      name="subject"
+                      class="form-input w-full bg-gray-700 border-none text-white pl-10 py-3 rounded focus:ring-2 focus:ring-primary outline-none"
+                      placeholder="Enter subject"
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-6">
+                  <label
+                    for="message"
+                    class="block text-sm font-medium text-gray-400 mb-2"
+                    >Message</label
+                  >
+                  <div class="relative">
+                    <div
+                      class="absolute top-3 left-0 pl-3 flex items-center pointer-events-none w-10 h-10 flex items-center justify-center"
+                    >
+                      <i class="ri-message-2-line text-gray-500"></i>
+                    </div>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows="5"
+                      class="form-input w-full bg-gray-700 border-none text-white pl-10 py-3 rounded focus:ring-2 focus:ring-primary outline-none"
+                      placeholder="Enter your message"
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="flex items-center mb-6">
+                  <div class="relative flex items-center">
+                    <input
+                      type="checkbox"
+                      id="subscribe"
+                      name="subscribe"
+                      class="opacity-0 absolute h-5 w-5"
+                    />
+                    <div
+                      class="bg-gray-700 border-2 border-gray-600 rounded w-5 h-5 flex flex-shrink-0 justify-center items-center mr-2 focus-within:border-primary"
+                    >
+                      <svg
+                        class="fill-current hidden w-3 h-3 text-primary pointer-events-none"
+                        viewBox="0 0 20 20"
+                      >
+                        <path d="M0 11l2-2 5 5L18 3l2 2L7 18z" />
+                      </svg>
+                    </div>
+                    <label
+                      for="subscribe"
+                      class="text-sm text-gray-300 select-none"
+                      >Subscribe to our newsletter</label
+                    >
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 !rounded-button transition-colors whitespace-nowrap flex items-center justify-center"
+                >
+                  <i class="ri-send-plane-fill mr-2"></i>
+                  Send Message
+                </button>
+              </form>
+            </div>
+
+            <!-- Contact Info & Map -->
+            <div>
+              <div class="bg-gray-800 rounded-lg p-8 shadow-xl mb-8">
+                <h2 class="text-2xl font-bold mb-6">Contact Information</h2>
+
+                <div class="space-y-6">
+                  <div class="flex items-start">
+                    <div
+                      class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full mr-4"
+                    >
+                      <i class="ri-map-pin-line text-primary"></i>
+                    </div>
+                    <div>
+                      <h3 class="font-medium text-white">Our Location</h3>
+                      <p class="text-gray-400 mt-1">
+                        1234 Innovation Drive, Tech District<br />San Francisco,
+                        CA 94107
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start">
+                    <div
+                      class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full mr-4"
+                    >
+                      <i class="ri-phone-line text-primary"></i>
+                    </div>
+                    <div>
+                      <h3 class="font-medium text-white">Phone Number</h3>
+                      <p class="text-gray-400 mt-1">+1 (415) 555-0123</p>
+                      <p class="text-gray-400">+1 (415) 555-0124</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start">
+                    <div
+                      class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full mr-4"
+                    >
+                      <i class="ri-mail-line text-primary"></i>
+                    </div>
+                    <div>
+                      <h3 class="font-medium text-white">Email Address</h3>
+                      <p class="text-gray-400 mt-1">support@company.com</p>
+                      <p class="text-gray-400">info@company.com</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start">
+                    <div
+                      class="w-10 h-10 flex items-center justify-center bg-primary/10 rounded-full mr-4"
+                    >
+                      <i class="ri-time-line text-primary"></i>
+                    </div>
+                    <div>
+                      <h3 class="font-medium text-white">Working Hours</h3>
+                      <p class="text-gray-400 mt-1">
+                        Monday - Friday: 9:00 AM - 6:00 PM
+                      </p>
+                      <p class="text-gray-400">Saturday: 10:00 AM - 2:00 PM</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-8">
+                  <h3 class="font-medium text-white mb-4">Connect With Us</h3>
+                  <div class="flex space-x-4">
+                    <a
+                      href="#"
+                      class="social-icon w-10 h-10 flex items-center justify-center bg-gray-700 hover:bg-blue-600 rounded-full"
+                    >
+                      <i class="ri-facebook-fill"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="social-icon w-10 h-10 flex items-center justify-center bg-gray-700 hover:bg-sky-500 rounded-full"
+                    >
+                      <i class="ri-twitter-fill"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="social-icon w-10 h-10 flex items-center justify-center bg-gray-700 hover:bg-pink-600 rounded-full"
+                    >
+                      <i class="ri-instagram-fill"></i>
+                    </a>
+                    <a
+                      href="#"
+                      class="social-icon w-10 h-10 flex items-center justify-center bg-gray-700 hover:bg-blue-700 rounded-full"
+                    >
+                      <i class="ri-linkedin-fill"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Map -->
+              <div class="bg-gray-800 rounded-lg p-8 shadow-xl">
+                <h2 class="text-2xl font-bold mb-6">Find Us</h2>
+                <div class="w-full h-64 rounded overflow-hidden">
+                  <div
+                    class="w-full h-full bg-cover bg-center"
+                    style="
+                      background-image: url('https://public.readdy.ai/gen_page/map_placeholder_1280x720.png');
+                    "
+                  ></div>
+                </div>
+                <div class="mt-4">
+                  <button
+                    class="bg-primary/10 hover:bg-primary/20 text-primary py-2 px-4 !rounded-button transition-colors whitespace-nowrap flex items-center justify-center"
+                  >
+                    <i class="ri-direction-line mr-2"></i>
+                    Get Directions
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="py-16 bg-gray-800/50">
+        <div class="container mx-auto px-6">
+          <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">
+              Frequently Asked Questions
+            </h2>
+
+            <div class="space-y-6">
+              <div class="bg-gray-800 rounded-lg p-6 shadow-lg">
+                <button
+                  class="flex justify-between items-center w-full text-left"
+                  onclick="toggleFaq(this)"
+                >
+                  <span class="font-medium text-lg"
+                    >How quickly will I receive a response?</span
+                  >
+                  <i class="ri-arrow-down-s-line transition-transform"></i>
+                </button>
+                <div class="mt-4 hidden text-gray-400">
+                  <p>
+                    We aim to respond to all inquiries within 24 hours during
+                    business days. For urgent matters, we recommend using our
+                    live chat feature for immediate assistance.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-gray-800 rounded-lg p-6 shadow-lg">
+                <button
+                  class="flex justify-between items-center w-full text-left"
+                  onclick="toggleFaq(this)"
+                >
+                  <span class="font-medium text-lg"
+                    >Do you offer technical support?</span
+                  >
+                  <i class="ri-arrow-down-s-line transition-transform"></i>
+                </button>
+                <div class="mt-4 hidden text-gray-400">
+                  <p>
+                    Yes, we provide comprehensive technical support for all our
+                    products and services. Our dedicated support team is
+                    available to help you troubleshoot issues and answer any
+                    technical questions.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-gray-800 rounded-lg p-6 shadow-lg">
+                <button
+                  class="flex justify-between items-center w-full text-left"
+                  onclick="toggleFaq(this)"
+                >
+                  <span class="font-medium text-lg"
+                    >Can I schedule a consultation?</span
+                  >
+                  <i class="ri-arrow-down-s-line transition-transform"></i>
+                </button>
+                <div class="mt-4 hidden text-gray-400">
+                  <p>
+                    Absolutely! We offer free consultations to discuss your
+                    needs and how our solutions can help. You can schedule a
+                    consultation through our contact form or by calling our
+                    office directly.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-gray-800 rounded-lg p-6 shadow-lg">
+                <button
+                  class="flex justify-between items-center w-full text-left"
+                  onclick="toggleFaq(this)"
+                >
+                  <span class="font-medium text-lg"
+                    >What information should I include in my message?</span
+                  >
+                  <i class="ri-arrow-down-s-line transition-transform"></i>
+                </button>
+                <div class="mt-4 hidden text-gray-400">
+                  <p>
+                    To help us address your inquiry efficiently, please include
+                    your name, contact information, specific details about your
+                    question or issue, and any relevant account information. The
+                    more details you provide, the better we can assist you.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Live Chat Bubble -->
+    <div class="fixed bottom-6 right-6 z-50">
+      <button
+        id="chatToggle"
+        class="chat-bubble bg-primary text-white w-16 h-16 rounded-full shadow-lg flex items-center justify-center"
+      >
+        <i class="ri-chat-3-line ri-lg"></i>
+      </button>
+    </div>
+
+    <!-- Chat Window (Hidden by default) -->
+    <div
+      id="chatWindow"
+      class="fixed bottom-24 right-6 w-80 bg-gray-800 rounded-lg shadow-2xl z-50 hidden overflow-hidden"
+    >
+      <div class="bg-primary p-4 flex items-center justify-between">
+        <div class="flex items-center">
+          <div
+            class="w-8 h-8 flex items-center justify-center bg-white rounded-full mr-3"
+          >
+            <i class="ri-customer-service-2-line text-primary"></i>
+          </div>
+          <div>
+            <h3 class="font-medium text-white">Live Support</h3>
+            <div class="flex items-center text-xs text-primary-100">
+              <span class="w-2 h-2 bg-green-400 rounded-full mr-2"></span>
+              <span>Online</span>
+            </div>
+          </div>
+        </div>
+        <button id="closeChat" class="text-white hover:text-gray-200">
+          <i class="ri-close-line ri-lg"></i>
+        </button>
+      </div>
+      <div class="h-80 p-4 overflow-y-auto bg-gray-900" id="chatMessages">
+        <div class="flex mb-4">
+          <div
+            class="w-8 h-8 flex items-center justify-center bg-primary/20 rounded-full mr-2 flex-shrink-0"
+          >
+            <i class="ri-customer-service-2-line text-primary"></i>
+          </div>
+          <div class="bg-gray-800 rounded-lg rounded-tl-none p-3 max-w-[80%]">
+            <p class="text-sm">Hello! How can I help you today?</p>
+            <span class="text-xs text-gray-500 mt-1 block">10:30 AM</span>
+          </div>
+        </div>
+      </div>
+      <div class="p-4 border-t border-gray-700 bg-gray-800">
+        <div class="flex items-center">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Type your message..."
+            class="flex-1 bg-gray-700 border-none text-white py-2 px-3 rounded-l focus:ring-2 focus:ring-primary outline-none text-sm"
+          />
+          <button
+            id="sendMessage"
+            class="bg-primary text-white py-2 px-4 !rounded-r-button !rounded-l-none whitespace-nowrap flex items-center justify-center"
+          >
+            <i class="ri-send-plane-fill"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800">
+      <div class="container mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <a href="#" class="text-2xl font-['Pacifico'] text-white"
+              >QuizBuzz</a
+            >
+            <p class="text-gray-400 mt-4">
+              Providing innovative solutions and exceptional support since 2010.
+            </p>
+            <div class="mt-6 flex space-x-4">
+              <a href="#" class="text-gray-400 hover:text-primary">
+                <i class="ri-facebook-fill"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-primary">
+                <i class="ri-twitter-fill"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-primary">
+                <i class="ri-instagram-fill"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-primary">
+                <i class="ri-linkedin-fill"></i>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li>
+                <a href="home.html" class="text-gray-400 hover:text-primary"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="about.html" class="text-gray-400 hover:text-primary"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary"
+                  >Products</a
+                >
+              </li>
+              <li>
+                <a href="contact.html" class="text-gray-400 hover:text-primary"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Support</h3>
+            <ul class="space-y-2">
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary"
+                  >Help Center</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary">FAQ</a>
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary"
+                  >Documentation</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary"
+                  >Community</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-400 hover:text-primary"
+                  >Tutorials</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+            <p class="text-gray-400 mb-4">
+              Subscribe to our newsletter for the latest updates and offers.
+            </p>
+            <form>
+              <div class="flex">
+                <input
+                  type="email"
+                  placeholder="Your email address"
+                  class="bg-gray-800 border-none text-white py-2 px-3 rounded-l focus:ring-2 focus:ring-primary outline-none flex-1"
+                />
+                <button
+                  type="submit"
+                  class="bg-primary text-white py-2 px-4 !rounded-r-button !rounded-l-none whitespace-nowrap flex items-center justify-center"
+                >
+                  <i class="ri-send-plane-fill"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-gray-500 text-sm">
+            © 2025 Company Name. All rights reserved.
+          </p>
+          <div class="mt-4 md:mt-0 flex items-center space-x-4">
+            <a href="#" class="text-gray-500 hover:text-primary text-sm"
+              >Privacy Policy</a
+            >
+            <a href="#" class="text-gray-500 hover:text-primary text-sm"
+              >Terms of Service</a
+            >
+            <a href="#" class="text-gray-500 hover:text-primary text-sm"
+              >Cookie Policy</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Custom checkbox functionality
+      document
+        .getElementById("subscribe")
+        .addEventListener("change", function () {
+          const checkbox = this;
+          const checkmark = checkbox.nextElementSibling.querySelector("svg");
+
+          if (checkbox.checked) {
+            checkmark.classList.remove("hidden");
+          } else {
+            checkmark.classList.add("hidden");
+          }
+        });
+
+      // Form submission
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Show success message (in a real application, you would send the form data to a server)
+          alert("Thank you for your message! We will get back to you soon.");
+          this.reset();
+        });
+
+      // Chat functionality
+      const chatToggle = document.getElementById("chatToggle");
+      const chatWindow = document.getElementById("chatWindow");
+      const closeChat = document.getElementById("closeChat");
+      const chatInput = document.getElementById("chatInput");
+      const sendMessage = document.getElementById("sendMessage");
+      const chatMessages = document.getElementById("chatMessages");
+
+      chatToggle.addEventListener("click", function () {
+        chatWindow.classList.toggle("hidden");
+      });
+
+      closeChat.addEventListener("click", function () {
+        chatWindow.classList.add("hidden");
+      });
+
+      function sendChatMessage() {
+        const message = chatInput.value.trim();
+        if (message) {
+          const now = new Date();
+          const time =
+            now.getHours() +
+            ":" +
+            (now.getMinutes() < 10 ? "0" : "") +
+            now.getMinutes();
+
+          // Add user message
+          const userMessageHTML = `
+                    <div class="flex justify-end mb-4">
+                        <div class="bg-primary/20 rounded-lg rounded-tr-none p-3 max-w-[80%]">
+                            <p class="text-sm">${message}</p>
+                            <span class="text-xs text-gray-500 mt-1 block">${time}</span>
+                        </div>
+                    </div>
+                `;
+          chatMessages.insertAdjacentHTML("beforeend", userMessageHTML);
+
+          // Clear input
+          chatInput.value = "";
+
+          // Auto-scroll to bottom
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+
+          // Simulate agent response after a short delay
+          setTimeout(function () {
+            const agentMessageHTML = `
+                        <div class="flex mb-4">
+                            <div class="w-8 h-8 flex items-center justify-center bg-primary/20 rounded-full mr-2 flex-shrink-0">
+                                <i class="ri-customer-service-2-line text-primary"></i>
+                            </div>
+                            <div class="bg-gray-800 rounded-lg rounded-tl-none p-3 max-w-[80%]">
+                                <p class="text-sm">Thanks for reaching out! One of our support agents will respond shortly.</p>
+                                <span class="text-xs text-gray-500 mt-1 block">${time}</span>
+                            </div>
+                        </div>
+                    `;
+            chatMessages.insertAdjacentHTML("beforeend", agentMessageHTML);
+
+            // Auto-scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+          }, 1000);
+        }
+      }
+
+      sendMessage.addEventListener("click", sendChatMessage);
+
+      chatInput.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          sendChatMessage();
+        }
+      });
+
+      // FAQ toggle functionality
+      function toggleFaq(element) {
+        const content = element.nextElementSibling;
+        const icon = element.querySelector("i");
+
+        content.classList.toggle("hidden");
+        icon.classList.toggle("rotate-180");
+      }
+    </script>
+  </body>
+</html>

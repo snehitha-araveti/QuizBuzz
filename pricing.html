@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing | Your SaaS Platform</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-light: #6366f1;
+        --primary-dark: #4338ca;
+        --secondary: #10b981;
+        --dark: #0f172a;
+        --darker: #020617;
+        --light: #f8fafc;
+        --gray: #94a3b8;
+        --gray-dark: #475569;
+        --accent: #f59e0b;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--light);
+        background: linear-gradient(-45deg, #0f172a, #1e293b, #334155, #475569);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+        line-height: 1.6;
+      }
+
+      @keyframes gradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Navigation */
+      .navbar {
+        position: sticky;
+        top: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem 5%;
+        background-color: rgba(2, 6, 23, 0.8);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+      }
+
+      .logo i {
+        margin-right: 0.5rem;
+        color: var(--primary);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+
+      .nav-links a {
+        color: var(--gray);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: white;
+      }
+
+      .auth-buttons {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn {
+        padding: 0.6rem 1.2rem;
+        border-radius: 6px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .btn-outline {
+        background: transparent;
+        border: 1px solid var(--gray);
+        color: white;
+      }
+
+      .btn-outline:hover {
+        border-color: white;
+      }
+
+      .btn-primary {
+        background-color: var(--primary);
+        border: 1px solid var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: var(--primary-dark);
+      }
+
+      /* Hero Section */
+      .hero {
+        text-align: center;
+        padding: 6rem 5% 4rem;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(to right, white, var(--gray));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        color: var(--gray);
+        margin-bottom: 2rem;
+      }
+
+      /* Pricing Tiers */
+      .pricing-section {
+        padding: 4rem 5%;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+
+      .section-title p {
+        color: var(--gray);
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .toggle-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 3rem;
+        gap: 1rem;
+      }
+
+      .toggle-label {
+        color: var(--gray);
+        font-weight: 500;
+      }
+
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 60px;
+        height: 30px;
+      }
+
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: var(--gray-dark);
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 22px;
+        width: 22px;
+        left: 4px;
+        bottom: 4px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+
+      input:checked + .slider {
+        background-color: var(--primary);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(30px);
+      }
+
+      .pricing-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .pricing-card {
+        background: rgba(2, 6, 23, 0.6);
+        border-radius: 12px;
+        padding: 2.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .pricing-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .pricing-card.popular {
+        border: 1px solid var(--primary);
+      }
+
+      .popular-badge {
+        position: absolute;
+        top: 0;
+        right: 2rem;
+        background-color: var(--primary);
+        color: white;
+        padding: 0.3rem 1rem;
+        border-bottom-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .pricing-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .price {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+      }
+
+      .price span {
+        font-size: 1rem;
+        color: var(--gray);
+        font-weight: 400;
+      }
+
+      .pricing-features {
+        margin: 2rem 0;
+      }
+
+      .feature-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+      }
+
+      .feature-item i {
+        color: var(--secondary);
+        margin-right: 0.8rem;
+        margin-top: 0.2rem;
+      }
+
+      .feature-item.disabled {
+        opacity: 0.5;
+      }
+
+      .feature-item.disabled i {
+        color: var(--gray);
+      }
+
+      /* Feature Comparison */
+      .comparison-section {
+        padding: 4rem 5%;
+      }
+
+      .comparison-table {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        border-collapse: collapse;
+        background: rgba(2, 6, 23, 0.6);
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .comparison-table th,
+      .comparison-table td {
+        padding: 1.5rem;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .comparison-table th {
+        background-color: rgba(15, 23, 42, 0.8);
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+      }
+
+      .comparison-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .comparison-table .feature-category {
+        font-weight: 600;
+        color: var(--primary-light);
+        background-color: rgba(15, 23, 42, 0.6);
+      }
+
+      .feature-available {
+        color: var(--secondary);
+      }
+
+      .feature-unavailable {
+        color: var(--gray);
+      }
+
+      /* FAQ Section */
+      .faq-section {
+        padding: 4rem 5%;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .faq-item {
+        margin-bottom: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .faq-question {
+        padding: 1.5rem;
+        background-color: rgba(2, 6, 23, 0.6);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 500;
+      }
+
+      .faq-question i {
+        transition: transform 0.3s;
+      }
+
+      .faq-answer {
+        padding: 0 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out, padding 0.3s ease;
+        background-color: rgba(2, 6, 23, 0.4);
+      }
+
+      .faq-item.active .faq-question i {
+        transform: rotate(45deg);
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 500px;
+        padding: 1.5rem;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        text-align: center;
+        padding: 6rem 5%;
+        background: linear-gradient(
+          to right,
+          rgba(79, 70, 229, 0.1),
+          rgba(99, 102, 241, 0.1)
+        );
+        margin: 4rem 0;
+      }
+
+      .cta-section h2 {
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .cta-section p {
+        color: var(--gray);
+        max-width: 600px;
+        margin: 0 auto 2rem;
+      }
+
+      .cta-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .trust-badges {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        margin-top: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .trust-badge {
+        display: flex;
+        align-items: center;
+        color: var(--gray);
+        font-size: 0.9rem;
+      }
+
+      .trust-badge i {
+        margin-right: 0.5rem;
+        color: var(--secondary);
+      }
+
+      /* Footer */
+      footer {
+        padding: 4rem 5% 2rem;
+        background-color: rgba(2, 6, 23, 0.8);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .footer-column h3 {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        color: white;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.8rem;
+      }
+
+      .footer-links a {
+        color: var(--gray);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .payment-methods {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .payment-method {
+        width: 40px;
+        height: 25px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: var(--gray);
+        font-size: 0.9rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          padding: 1rem;
+        }
+
+        .nav-links {
+          margin: 1rem 0;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .pricing-cards {
+          grid-template-columns: 1fr;
+        }
+
+        .comparison-table {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <a href="home.html" class="logo">
+        <i class="ri-shield-star-line"></i>
+        <span>Saasify</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="features.html">Features</a>
+        <a href="pricing.html" class="active">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="auth-buttons">
+        <button class="btn btn-outline">Log In</button>
+        <button class="btn btn-primary">Sign Up</button>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Simple, Transparent Pricing</h1>
+      <p>
+        Choose the perfect plan for your team. Scale up or down as needed. No
+        hidden fees, no surprises.
+      </p>
+    </section>
+
+    <!-- Pricing Tiers -->
+    <section class="pricing-section">
+      <div class="section-title">
+        <h2>Flexible Pricing Plans</h2>
+        <p>
+          All plans include our core features. Upgrade to unlock advanced
+          capabilities and team collaboration.
+        </p>
+      </div>
+
+      <div class="toggle-container">
+        <span class="toggle-label">Monthly</span>
+        <label class="toggle-switch">
+          <input type="checkbox" />
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-label">Annually (Save 20%)</span>
+      </div>
+
+      <div class="pricing-cards">
+        <!-- Basic Plan -->
+        <div class="pricing-card">
+          <h3>Basic</h3>
+          <div class="price">$12<span>/user/month</span></div>
+          <p>Perfect for individuals and small teams getting started</p>
+
+          <div class="pricing-features">
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>Up to 10 users</span>
+            </div>
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>Basic task management</span>
+            </div>
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>5GB storage</span>
+            </div>
+            <div class="feature-item disabled">
+              <i class="ri-close-circle-line"></i>
+              <span>Advanced analytics</span>
+            </div>
+            <div class="feature-item disabled">
+              <i class="ri-close-circle-line"></i>
+              <span>Priority support</span>
+            </div>
+          </div>
+
+          <button class="btn btn-outline" style="width: 100%">
+            Start Free Trial
+          </button>
+        </div>
+
+        <!-- Professional Plan (Popular) -->
+        <div class="pricing-card popular">
+          <div class="popular-badge">Most Popular</div>
+          <h3>Professional</h3>
+          <div class="price">$24<span>/user/month</span></div>
+          <p>For growing teams that need more power and collaboration</p>
+
+          <div class="pricing-features">
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>Up to 50 users</span>
+            </div>
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>Advanced task management</span>
+            </div>
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>50GB storage</span>
+            </div>
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>Basic analytics</span>
+            </div>
+            <div class="feature-item disabled">
+              <i class="ri-close-circle-line"></i>
+              <span>Priority support</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width: 100%">
+            Start Free Trial
+          </button>
+        </div>
+
+        <!-- Enterprise Plan -->
+        <div class="pricing-card">
+          <h3>Enterprise</h3>
+          <div class="price">Custom<span></span></div>
+          <p>For large organizations with complex needs</p>
+
+          <div class="pricing-features">
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>Unlimited users</span>
+            </div>
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>Enterprise-grade security</span>
+            </div>
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>1TB+ storage</span>
+            </div>
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>Advanced analytics</span>
+            </div>
+            <div class="feature-item">
+              <i class="ri-checkbox-circle-line"></i>
+              <span>24/7 priority support</span>
+            </div>
+          </div>
+
+          <button class="btn btn-outline" style="width: 100%">
+            Contact Sales
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Comparison -->
+    <section class="comparison-section">
+      <div class="section-title">
+        <h2>Feature Comparison</h2>
+        <p>See how our plans stack up against each other</p>
+      </div>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Basic</th>
+            <th>Professional</th>
+            <th>Enterprise</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="feature-category">
+            <td colspan="4">Task Management</td>
+          </tr>
+          <tr>
+            <td>Unlimited tasks</td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+          </tr>
+          <tr>
+            <td>Task dependencies</td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+          </tr>
+          <tr>
+            <td>Custom workflows</td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+          </tr>
+
+          <tr class="feature-category">
+            <td colspan="4">Collaboration</td>
+          </tr>
+          <tr>
+            <td>Team members</td>
+            <td>Up to 10</td>
+            <td>Up to 50</td>
+            <td>Unlimited</td>
+          </tr>
+          <tr>
+            <td>Guest collaborators</td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+          </tr>
+          <tr>
+            <td>File sharing</td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+          </tr>
+
+          <tr class="feature-category">
+            <td colspan="4">Analytics</td>
+          </tr>
+          <tr>
+            <td>Basic reports</td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+          </tr>
+          <tr>
+            <td>Advanced analytics</td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+          </tr>
+          <tr>
+            <td>Custom dashboards</td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+          </tr>
+
+          <tr class="feature-category">
+            <td colspan="4">Support</td>
+          </tr>
+          <tr>
+            <td>Email support</td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+          </tr>
+          <tr>
+            <td>Priority support</td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+          </tr>
+          <tr>
+            <td>Dedicated account manager</td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-unavailable"><i class="ri-close-line"></i></td>
+            <td class="feature-available"><i class="ri-check-line"></i></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="section-title">
+        <h2>Frequently Asked Questions</h2>
+        <p>Find answers to common questions about our pricing and plans</p>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What payment methods do you accept?</span>
+          <i class="ri-add-line"></i>
+        </div>
+        <div class="faq-answer">
+          <p>
+            We accept all major credit cards (Visa, MasterCard, American
+            Express), PayPal, and bank transfers for annual plans. All
+            transactions are securely processed through our payment partners.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Can I change my plan later?</span>
+          <i class="ri-add-line"></i>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Yes, you can upgrade or downgrade your plan at any time. When
+            upgrading, you'll be charged a prorated amount for the remainder of
+            your billing cycle. Downgrades will take effect at the start of your
+            next billing period.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>Is there a discount for non-profits?</span>
+          <i class="ri-add-line"></i>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Yes, we offer a 25% discount for registered non-profit
+            organizations. Please contact our sales team with proof of your
+            non-profit status to apply this discount to your account.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>How does the free trial work?</span>
+          <i class="ri-add-line"></i>
+        </div>
+        <div class="faq-answer">
+          <p>
+            Our 14-day free trial gives you full access to all features of the
+            Professional plan. No credit card is required to start the trial. At
+            the end of the trial period, you can choose any plan to continue
+            using our service.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <span>What's your refund policy?</span>
+          <i class="ri-add-line"></i>
+        </div>
+        <div class="faq-answer">
+          <p>
+            We offer a 30-day money-back guarantee for all annual plans. If
+            you're not satisfied with our service, you can request a full refund
+            within the first 30 days of your subscription. Monthly plans can be
+            canceled at any time without additional charges.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <h2>Ready to get started?</h2>
+      <p>
+        Join thousands of teams who trust our platform to manage their work
+        efficiently and collaboratively.
+      </p>
+
+      <div class="cta-buttons">
+        <button class="btn btn-primary">Start 14-Day Free Trial</button>
+        <button class="btn btn-outline">Schedule a Demo</button>
+      </div>
+
+      <div class="trust-badges">
+        <div class="trust-badge">
+          <i class="ri-shield-check-line"></i>
+          <span>Secure payments</span>
+        </div>
+        <div class="trust-badge">
+          <i class="ri-24-hours-line"></i>
+          <span>24/7 support</span>
+        </div>
+        <div class="trust-badge">
+          <i class="ri-exchange-dollar-line"></i>
+          <span>30-day guarantee</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Product</h3>
+          <ul class="footer-links">
+            <li><a href="features.html">Features</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="#">Integrations</a></li>
+            <li><a href="#">Updates</a></li>
+            <li><a href="#">Roadmap</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Company</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Resources</h3>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Tutorials</a></li>
+            <li><a href="#">Webinars</a></li>
+            <li><a href="#">API Docs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Legal</h3>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">GDPR</a></li>
+            <li><a href="#">CCPA</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="payment-methods">
+          <div class="payment-method"><i class="ri-visa-line"></i></div>
+          <div class="payment-method"><i class="ri-mastercard-line"></i></div>
+          <div class="payment-method"><i class="ri-paypal-line"></i></div>
+          <div class="payment-method"><i class="ri-bit-coin-line"></i></div>
+        </div>
+        <p>© 2023 Saasify. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Toggle switch functionality
+      const toggleSwitch = document.querySelector(".toggle-switch input");
+      const priceElements = document.querySelectorAll(".price");
+
+      toggleSwitch.addEventListener("change", function () {
+        if (this.checked) {
+          priceElements[0].innerHTML = "$10<span>/user/month</span>";
+          priceElements[1].innerHTML = "$20<span>/user/month</span>";
+          document.querySelector(".toggle-label:first-child").style.opacity =
+            "0.6";
+          document.querySelector(".toggle-label:last-child").style.opacity =
+            "1";
+        } else {
+          priceElements[0].innerHTML = "$12<span>/user/month</span>";
+          priceElements[1].innerHTML = "$24<span>/user/month</span>";
+          document.querySelector(".toggle-label:first-child").style.opacity =
+            "1";
+          document.querySelector(".toggle-label:last-child").style.opacity =
+            "0.6";
+        }
+      });
+
+      // FAQ accordion functionality
+      const faqItems = document.querySelectorAll(".faq-item");
+
+      faqItems.forEach((item) => {
+        const question = item.querySelector(".faq-question");
+
+        question.addEventListener("click", () => {
+          // Close all other items
+          faqItems.forEach((otherItem) => {
+            if (otherItem !== item) {
+              otherItem.classList.remove("active");
+            }
+          });
+
+          // Toggle current item
+          item.classList.toggle("active");
+        });
+      });
+
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Management | Interactive Quiz App</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#4f46e5", secondary: "#f97316" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      :where([class^="ri-"])::before {
+        content: "\f3c2";
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f9fafb;
+      }
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      .sidebar-link.active {
+        background-color: rgba(79, 70, 229, 0.1);
+        color: #4f46e5;
+        border-left: 3px solid #4f46e5;
+      }
+      .custom-checkbox {
+        position: relative;
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        border: 2px solid #d1d5db;
+        border-radius: 4px;
+        transition: all 0.2s;
+      }
+      .custom-checkbox.checked {
+        background-color: #4f46e5;
+        border-color: #4f46e5;
+      }
+      .custom-checkbox.checked::after {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 2px;
+        width: 5px;
+        height: 10px;
+        border: solid white;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+      .custom-switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 22px;
+      }
+      .custom-switch-track {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #d1d5db;
+        transition: 0.4s;
+        border-radius: 34px;
+      }
+      .custom-switch-thumb {
+        position: absolute;
+        height: 18px;
+        width: 18px;
+        left: 2px;
+        bottom: 2px;
+        background-color: white;
+        transition: 0.4s;
+        border-radius: 50%;
+      }
+      .custom-switch.active .custom-switch-track {
+        background-color: #4f46e5;
+      }
+      .custom-switch.active .custom-switch-thumb {
+        transform: translateX(18px);
+      }
+      .custom-select {
+        position: relative;
+        display: inline-block;
+      }
+      .custom-select-options {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        display: none;
+      }
+      .custom-select.open .custom-select-options {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="flex h-screen bg-gray-50">
+      <!-- Sidebar -->
+      <div
+        class="fixed h-full w-64 bg-white shadow-lg z-10 transition-all duration-300 ease-in-out"
+        id="sidebar"
+      >
+        <div class="flex flex-col h-full">
+          <!-- Logo and brand -->
+          <div class="p-5 border-b">
+            <div class="flex items-center">
+              <span class="text-2xl font-['Pacifico'] text-primary"
+                >QuizBuzz</span
+              >
+              <span class="ml-2 font-semibold text-gray-800">Quiz Admin</span>
+            </div>
+          </div>
+          <!-- Admin profile -->
+          <div class="p-4 border-b">
+            <div class="flex items-center">
+              <div
+                class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center"
+              >
+                <i class="ri-user-line text-gray-600"></i>
+              </div>
+              <div class="ml-3">
+                <p class="text-sm font-medium text-gray-800">Sarah Johnson</p>
+                <p class="text-xs text-gray-500">Super Admin</p>
+              </div>
+            </div>
+          </div>
+          <!-- Navigation Menu -->
+          <nav class="flex-1 overflow-y-auto p-4">
+            <ul class="space-y-1">
+              <li>
+                <a
+                  href="admin.html"
+                  class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded hover:bg-gray-100"
+                >
+                  <div class="w-5 h-5 flex items-center justify-center">
+                    <i class="ri-dashboard-line"></i>
+                  </div>
+                  <span class="ml-3 text-sm font-medium">Dashboard</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="User Management.html"
+                  class="sidebar-link active flex items-center px-4 py-3 text-gray-700 rounded hover:bg-gray-100"
+                >
+                  <div class="w-5 h-5 flex items-center justify-center">
+                    <i class="ri-user-line"></i>
+                  </div>
+                  <span class="ml-3 text-sm font-medium">User Management</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="admin.html"
+                  class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded hover:bg-gray-100"
+                >
+                  <div class="w-5 h-5 flex items-center justify-center">
+                    <i class="ri-questionnaire-line"></i>
+                  </div>
+                  <span class="ml-3 text-sm font-medium">Quiz Management</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="categorie.html"
+                  class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded hover:bg-gray-100"
+                >
+                  <div class="w-5 h-5 flex items-center justify-center">
+                    <i class="ri-folder-line"></i>
+                  </div>
+                  <span class="ml-3 text-sm font-medium">Categories</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="results.html"
+                  class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded hover:bg-gray-100"
+                >
+                  <div class="w-5 h-5 flex items-center justify-center">
+                    <i class="ri-bar-chart-line"></i>
+                  </div>
+                  <span class="ml-3 text-sm font-medium">Reports</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="settings.html"
+                  class="sidebar-link flex items-center px-4 py-3 text-gray-700 rounded hover:bg-gray-100"
+                >
+                  <div class="w-5 h-5 flex items-center justify-center">
+                    <i class="ri-settings-line"></i>
+                  </div>
+                  <span class="ml-3 text-sm font-medium">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <!-- Logout button -->
+          <div class="p-4 border-t">
+            <button
+              class="flex items-center w-full px-4 py-2 text-sm font-medium text-gray-700 rounded hover:bg-gray-100 !rounded-button"
+            >
+              <div class="w-5 h-5 flex items-center justify-center">
+                <i class="ri-logout-box-line"></i>
+              </div>
+              <span class="ml-3">Logout</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Main Content -->
+      <div class="flex-1 flex flex-col ml-64">
+        <!-- Top Header -->
+        <header class="bg-white shadow-sm z-10 h-16">
+          <div class="flex items-center justify-between h-full px-6">
+            <!-- Toggle sidebar button -->
+            <button
+              class="p-2 rounded-full hover:bg-gray-100 !rounded-button"
+              id="toggle-sidebar"
+            >
+              <div class="w-5 h-5 flex items-center justify-center">
+                <i class="ri-menu-line"></i>
+              </div>
+            </button>
+            <!-- Search bar -->
+            <div class="flex-1 max-w-xl ml-6">
+              <div class="relative">
+                <div
+                  class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"
+                >
+                  <div
+                    class="w-5 h-5 flex items-center justify-center text-gray-400"
+                  >
+                    <i class="ri-search-line"></i>
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full pl-10 p-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                  placeholder="Search for anything..."
+                />
+              </div>
+            </div>
+            <!-- Right side items -->
+            <div class="flex items-center space-x-4">
+              <!-- Current date -->
+              <div class="hidden md:block text-sm text-gray-600">
+                April 2, 2025
+              </div>
+              <!-- Notification bell -->
+              <div class="relative">
+                <button
+                  class="p-2 rounded-full hover:bg-gray-100 !rounded-button"
+                >
+                  <div class="w-5 h-5 flex items-center justify-center">
+                    <i class="ri-notification-3-line"></i>
+                  </div>
+                  <span
+                    class="absolute top-0 right-0 inline-flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-red-500 rounded-full"
+                    >3</span
+                  >
+                </button>
+              </div>
+              <!-- Admin profile dropdown -->
+              <div class="relative">
+                <button
+                  class="flex items-center space-x-2 focus:outline-none !rounded-button"
+                  id="user-menu-button"
+                >
+                  <div
+                    class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center"
+                  >
+                    <i class="ri-user-line text-gray-600"></i>
+                  </div>
+                  <span
+                    class="hidden md:block text-sm font-medium text-gray-700"
+                    >Sarah Johnson</span
+                  >
+                  <div class="w-4 h-4 flex items-center justify-center">
+                    <i class="ri-arrow-down-s-line"></i>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+          <!-- Page header -->
+          <div
+            class="flex flex-col md:flex-row md:items-center justify-between mb-6"
+          >
+            <div>
+              <div class="flex items-center text-sm text-gray-500 mb-1">
+                <a href="admin.html" class="hover:text-primary">Dashboard</a>
+                <div class="w-4 h-4 flex items-center justify-center mx-1">
+                  <i class="ri-arrow-right-s-line"></i>
+                </div>
+                <span>User Management</span>
+              </div>
+              <h1 class="text-2xl font-semibold text-gray-800">
+                User Management
+              </h1>
+            </div>
+          </div>
+          <!-- Filters Section -->
+          <div class="bg-white rounded-lg shadow p-5 mb-6">
+            <div
+              class="flex flex-col md:flex-row md:items-center justify-between gap-4"
+            >
+              <!-- Search -->
+              <div class="relative flex-1">
+                <div
+                  class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"
+                >
+                  <div
+                    class="w-5 h-5 flex items-center justify-center text-gray-400"
+                  >
+                    <i class="ri-search-line"></i>
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full pl-10 p-2.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+                  placeholder="Search users..."
+                />
+              </div>
+              <!-- Filters -->
+              <div class="flex flex-wrap gap-3">
+                <!-- Role filter -->
+                <div class="custom-select w-full sm:w-auto">
+                  <button
+                    class="flex items-center justify-between w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-sm text-gray-700 hover:bg-gray-50 !rounded-button"
+                    id="role-filter"
+                  >
+                    <span>All Roles</span>
+                    <div class="w-4 h-4 flex items-center justify-center ml-2">
+                      <i class="ri-arrow-down-s-line"></i>
+                    </div>
+                  </button>
+                  <div
+                    class="custom-select-options mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg py-1 max-h-60 overflow-auto"
+                  >
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      All Roles
+                    </div>
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      Admin
+                    </div>
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      Instructor
+                    </div>
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      Student
+                    </div>
+                  </div>
+                </div>
+                <!-- Status filter -->
+                <div class="custom-select w-full sm:w-auto">
+                  <button
+                    class="flex items-center justify-between w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-sm text-gray-700 hover:bg-gray-50 !rounded-button"
+                    id="status-filter"
+                  >
+                    <span>All Status</span>
+                    <div class="w-4 h-4 flex items-center justify-center ml-2">
+                      <i class="ri-arrow-down-s-line"></i>
+                    </div>
+                  </button>
+                  <div
+                    class="custom-select-options mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg py-1 max-h-60 overflow-auto"
+                  >
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      All Status
+                    </div>
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      Active
+                    </div>
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      Inactive
+                    </div>
+                  </div>
+                </div>
+                <!-- Date filter -->
+                <div class="custom-select w-full sm:w-auto">
+                  <button
+                    class="flex items-center justify-between w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-sm text-gray-700 hover:bg-gray-50 !rounded-button"
+                    id="date-filter"
+                  >
+                    <span>Date Range</span>
+                    <div class="w-4 h-4 flex items-center justify-center ml-2">
+                      <i class="ri-calendar-line"></i>
+                    </div>
+                  </button>
+                  <div
+                    class="custom-select-options mt-1 w-full bg-white border border-gray-300 rounded-lg shadow-lg py-1 max-h-60 overflow-auto"
+                  >
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      All Time
+                    </div>
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      Today
+                    </div>
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      Last 7 Days
+                    </div>
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      Last 30 Days
+                    </div>
+                    <div
+                      class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer"
+                    >
+                      Custom Range
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Users Table -->
+          <div class="bg-white rounded-lg shadow overflow-hidden">
+            <div class="flex items-center justify-between p-5 border-b">
+              <h3 class="text-lg font-medium text-gray-800">Users</h3>
+              <div class="flex items-center space-x-3">
+                <button
+                  class="flex items-center px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-200 !rounded-button whitespace-nowrap"
+                  id="bulk-actions-btn"
+                >
+                  <div class="w-4 h-4 flex items-center justify-center mr-2">
+                    <i class="ri-more-line"></i>
+                  </div>
+                  Bulk Actions
+                </button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead
+                  class="bg-gray-50 text-xs font-medium text-gray-500 uppercase tracking-wider"
+                >
+                  <tr>
+                    <th class="px-6 py-3 text-left">
+                      <div class="flex items-center">
+                        <div class="custom-checkbox" id="select-all"></div>
+                        <span class="ml-3">User</span>
+                      </div>
+                    </th>
+                    <th class="px-6 py-3 text-left">Email</th>
+                    <th class="px-6 py-3 text-left">Role</th>
+                    <th class="px-6 py-3 text-left">Status</th>
+                    <th class="px-6 py-3 text-left">Last Login</th>
+                    <th class="px-6 py-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="custom-checkbox"></div>
+                        <div
+                          class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center ml-3"
+                        >
+                          <span class="text-indigo-600 font-medium">RJ</span>
+                        </div>
+                        <div class="ml-3">
+                          <div class="text-sm font-medium text-gray-900">
+                            Robert Johnson
+                          </div>
+                          <div class="text-xs text-gray-500">ID: USR-2845</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      robert.johnson@example.com
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="px-2 py-1 text-xs font-medium bg-purple-100 text-purple-800 rounded-full"
+                        >Admin</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div
+                          class="w-2 h-2 rounded-full bg-green-500 mr-2"
+                        ></div>
+                        <span class="text-sm text-gray-500">Active</span>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      Today, 9:42 AM
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                    >
+                      <div class="flex items-center justify-end space-x-2">
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-eye-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-edit-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-red-500 !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-delete-bin-line"></i>
+                          </div>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="custom-checkbox"></div>
+                        <div
+                          class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center ml-3"
+                        >
+                          <span class="text-pink-600 font-medium">EW</span>
+                        </div>
+                        <div class="ml-3">
+                          <div class="text-sm font-medium text-gray-900">
+                            Emma Wilson
+                          </div>
+                          <div class="text-xs text-gray-500">ID: USR-1932</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      emma.wilson@example.com
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full"
+                        >Instructor</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div
+                          class="w-2 h-2 rounded-full bg-green-500 mr-2"
+                        ></div>
+                        <span class="text-sm text-gray-500">Active</span>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      Today, 8:15 AM
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                    >
+                      <div class="flex items-center justify-end space-x-2">
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-eye-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-edit-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-red-500 !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-delete-bin-line"></i>
+                          </div>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="custom-checkbox"></div>
+                        <div
+                          class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center ml-3"
+                        >
+                          <span class="text-green-600 font-medium">JD</span>
+                        </div>
+                        <div class="ml-3">
+                          <div class="text-sm font-medium text-gray-900">
+                            James Davis
+                          </div>
+                          <div class="text-xs text-gray-500">ID: USR-5674</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      james.davis@example.com
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full"
+                        >Student</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div
+                          class="w-2 h-2 rounded-full bg-green-500 mr-2"
+                        ></div>
+                        <span class="text-sm text-gray-500">Active</span>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      Yesterday, 6:32 PM
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                    >
+                      <div class="flex items-center justify-end space-x-2">
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-eye-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-edit-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-red-500 !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-delete-bin-line"></i>
+                          </div>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="custom-checkbox"></div>
+                        <div
+                          class="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center ml-3"
+                        >
+                          <span class="text-orange-600 font-medium">SL</span>
+                        </div>
+                        <div class="ml-3">
+                          <div class="text-sm font-medium text-gray-900">
+                            Sophia Lee
+                          </div>
+                          <div class="text-xs text-gray-500">ID: USR-3421</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      sophia.lee@example.com
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full"
+                        >Instructor</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="w-2 h-2 rounded-full bg-red-500 mr-2"></div>
+                        <span class="text-sm text-gray-500">Inactive</span>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      Mar 28, 2025
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                    >
+                      <div class="flex items-center justify-end space-x-2">
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-eye-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-edit-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-red-500 !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-delete-bin-line"></i>
+                          </div>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="custom-checkbox"></div>
+                        <div
+                          class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center ml-3"
+                        >
+                          <span class="text-blue-600 font-medium">MB</span>
+                        </div>
+                        <div class="ml-3">
+                          <div class="text-sm font-medium text-gray-900">
+                            Michael Brown
+                          </div>
+                          <div class="text-xs text-gray-500">ID: USR-7821</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      michael.brown@example.com
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full"
+                        >Student</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div
+                          class="w-2 h-2 rounded-full bg-green-500 mr-2"
+                        ></div>
+                        <span class="text-sm text-gray-500">Active</span>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      Mar 27, 2025
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                    >
+                      <div class="flex items-center justify-end space-x-2">
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-eye-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-edit-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-red-500 !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-delete-bin-line"></i>
+                          </div>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="custom-checkbox"></div>
+                        <div
+                          class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center ml-3"
+                        >
+                          <span class="text-red-600 font-medium">OT</span>
+                        </div>
+                        <div class="ml-3">
+                          <div class="text-sm font-medium text-gray-900">
+                            Olivia Taylor
+                          </div>
+                          <div class="text-xs text-gray-500">ID: USR-6542</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      olivia.taylor@example.com
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="px-2 py-1 text-xs font-medium bg-purple-100 text-purple-800 rounded-full"
+                        >Admin</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div
+                          class="w-2 h-2 rounded-full bg-green-500 mr-2"
+                        ></div>
+                        <span class="text-sm text-gray-500">Active</span>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      Mar 26, 2025
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                    >
+                      <div class="flex items-center justify-end space-x-2">
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-eye-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-edit-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-red-500 !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-delete-bin-line"></i>
+                          </div>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="custom-checkbox"></div>
+                        <div
+                          class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center ml-3"
+                        >
+                          <span class="text-yellow-600 font-medium">WM</span>
+                        </div>
+                        <div class="ml-3">
+                          <div class="text-sm font-medium text-gray-900">
+                            William Miller
+                          </div>
+                          <div class="text-xs text-gray-500">ID: USR-9087</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      william.miller@example.com
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="px-2 py-1 text-xs font-medium bg-green-100 text-green-800 rounded-full"
+                        >Student</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="w-2 h-2 rounded-full bg-red-500 mr-2"></div>
+                        <span class="text-sm text-gray-500">Inactive</span>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      Mar 25, 2025
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                    >
+                      <div class="flex items-center justify-end space-x-2">
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-eye-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-edit-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-red-500 !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-delete-bin-line"></i>
+                          </div>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div class="custom-checkbox"></div>
+                        <div
+                          class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center ml-3"
+                        >
+                          <span class="text-purple-600 font-medium">AW</span>
+                        </div>
+                        <div class="ml-3">
+                          <div class="text-sm font-medium text-gray-900">
+                            Ava Williams
+                          </div>
+                          <div class="text-xs text-gray-500">ID: USR-4321</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      ava.williams@example.com
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span
+                        class="px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full"
+                        >Instructor</span
+                      >
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <div class="flex items-center">
+                        <div
+                          class="w-2 h-2 rounded-full bg-green-500 mr-2"
+                        ></div>
+                        <span class="text-sm text-gray-500">Active</span>
+                      </div>
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"
+                    >
+                      Mar 24, 2025
+                    </td>
+                    <td
+                      class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium"
+                    >
+                      <div class="flex items-center justify-end space-x-2">
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-eye-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-primary !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-edit-line"></i>
+                          </div>
+                        </button>
+                        <button
+                          class="p-1 text-gray-500 hover:text-red-500 !rounded-button"
+                        >
+                          <div class="w-5 h-5 flex items-center justify-center">
+                            <i class="ri-delete-bin-line"></i>
+                          </div>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div
+              class="px-6 py-4 bg-gray-50 border-t flex items-center justify-between"
+            >
+              <div class="text-sm text-gray-500">
+                Showing <span class="font-medium">1</span> to
+                <span class="font-medium">8</span> of
+                <span class="font-medium">248</span> users
+              </div>
+              <div class="flex items-center space-x-2">
+                <button
+                  class="px-3 py-1 bg-white border border-gray-300 rounded text-sm text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed !rounded-button whitespace-nowrap"
+                  disabled
+                >
+                  Previous
+                </button>
+                <button
+                  class="px-3 py-1 bg-primary text-white border border-primary rounded text-sm hover:bg-indigo-700 !rounded-button whitespace-nowrap"
+                >
+                  1
+                </button>
+                <button
+                  class="px-3 py-1 bg-white border border-gray-300 rounded text-sm text-gray-500 hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                >
+                  2
+                </button>
+                <button
+                  class="px-3 py-1 bg-white border border-gray-300 rounded text-sm text-gray-500 hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                >
+                  3
+                </button>
+                <span class="text-gray-500">...</span>
+                <button
+                  class="px-3 py-1 bg-white border border-gray-300 rounded text-sm text-gray-500 hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                >
+                  31
+                </button>
+                <button
+                  class="px-3 py-1 bg-white border border-gray-300 rounded text-sm text-gray-500 hover:bg-gray-50 !rounded-button whitespace-nowrap"
+                >
+                  Next
+                </button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script>
+      // Toggle sidebar
+      document
+        .getElementById("toggle-sidebar")
+        .addEventListener("click", function () {
+          const sidebar = document.getElementById("sidebar");
+          const mainContent = document.querySelector(".flex-1.flex.flex-col");
+          if (sidebar.classList.contains("hidden")) {
+            sidebar.classList.remove("hidden");
+            mainContent.classList.remove("ml-0");
+            mainContent.classList.add("ml-64");
+          } else {
+            sidebar.classList.add("hidden");
+            mainContent.classList.remove("ml-64");
+            mainContent.classList.add("ml-0");
+          }
+        });
+      // Custom checkbox functionality
+      document.querySelectorAll(".custom-checkbox").forEach((checkbox) => {
+        checkbox.addEventListener("click", function () {
+          this.classList.toggle("checked");
+          // If this is the "select all" checkbox
+          if (this.id === "select-all") {
+            const isChecked = this.classList.contains("checked");
+            document
+              .querySelectorAll("tbody .custom-checkbox")
+              .forEach((cb) => {
+                if (isChecked) {
+                  cb.classList.add("checked");
+                } else {
+                  cb.classList.remove("checked");
+                }
+              });
+          }
+        });
+      });
+      // Custom select functionality
+      document.querySelectorAll(".custom-select button").forEach((button) => {
+        button.addEventListener("click", function () {
+          const select = this.closest(".custom-select");
+          select.classList.toggle("open");
+          // Close other open selects
+          document
+            .querySelectorAll(".custom-select.open")
+            .forEach((openSelect) => {
+              if (openSelect !== select) {
+                openSelect.classList.remove("open");
+              }
+            });
+        });
+      });
+      // Close selects when clicking outside
+      document.addEventListener("click", function (event) {
+        if (!event.target.closest(".custom-select")) {
+          document.querySelectorAll(".custom-select.open").forEach((select) => {
+            select.classList.remove("open");
+          });
+        }
+      });
+      // Select options functionality
+      document
+        .querySelectorAll(".custom-select-options div")
+        .forEach((option) => {
+          option.addEventListener("click", function () {
+            const select = this.closest(".custom-select");
+            const button = select.querySelector("button span");
+            button.textContent = this.textContent;
+            select.classList.remove("open");
+          });
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Odyssey - Select Your Challenge Level</title>
+    <style>
+      @import url("difficulty.css");
+    </style>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="particles" id="particles-js"></div>
+
+    <div class="difficulty-container">
+      <h1>Choose Your Challenge</h1>
+      <p class="subtitle">
+        Select the intensity of your quiz adventure. Each level offers unique
+        rewards!
+      </p>
+
+      <div class="difficulty-options">
+        <div
+          class="difficulty-card easy"
+          onclick="selectDifficulty(this, 'easy')"
+        >
+          <div class="difficulty-content">
+            <div class="difficulty-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <h3 class="difficulty-name">Novice</h3>
+            <p class="difficulty-desc">
+              Gentle questions to build your confidence
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="difficulty-card medium"
+          onclick="selectDifficulty(this, 'medium')"
+        >
+          <div class="difficulty-content">
+            <div class="difficulty-icon">
+              <i class="fas fa-mountain"></i>
+            </div>
+            <h3 class="difficulty-name">Adept</h3>
+            <p class="difficulty-desc">
+              Balanced challenge for experienced players
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="difficulty-card hard"
+          onclick="selectDifficulty(this, 'hard')"
+        >
+          <div class="difficulty-content">
+            <div class="difficulty-icon">
+              <i class="fas fa-fire"></i>
+            </div>
+            <h3 class="difficulty-name">Master</h3>
+            <p class="difficulty-desc">Brace yourself for the ultimate test</p>
+          </div>
+        </div>
+      </div>
+      <form action="Quiz.html">
+        <button class="start-btn" onclick="startQuiz()">Begin Odyssey</button>
+      </form>
+    </div>
+
+    <script src="difficulty.js"></script>
+  </body>
+</html>

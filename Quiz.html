@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trivia Quest | Challenge Your Knowledge</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Montserrat:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @import url("Quiz.css");
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Trivia Quest</h1>
+      <p class="subtitle">
+        Challenge your knowledge across diverse categories!
+      </p>
+    </header>
+
+    <div class="quiz-container" id="quiz">
+      <div class="category-tag science-bg" id="categoryTag">Science</div>
+      <div class="question-counter">
+        Question <span id="currentQuestion">1</span> of
+        <span id="totalQuestions">10</span>
+      </div>
+
+      <div class="progress-container">
+        <div
+          class="progress-bar science-progress"
+          id="progressBar"
+          style="width: 0%"
+        ></div>
+      </div>
+
+      <div class="timer-container">
+        <div class="timer" id="timer">
+          <span class="timer-icon">⏱️</span>
+          <span id="time">15</span>s
+          <div
+            class="timer-progress"
+            id="timerProgress"
+            style="transform: scaleX(1)"
+          ></div>
+        </div>
+      </div>
+
+      <div class="question science-question" id="question">
+        Loading question...
+      </div>
+
+      <div class="options-container" id="optionsContainer">
+        <!-- Options will be inserted here by JavaScript -->
+      </div>
+
+      <button class="next-btn" id="nextBtn" disabled>Next Question</button>
+    </div>
+
+    <div class="results-container" id="resultsContainer">
+      <h2 class="results-title">Quiz Completed!</h2>
+      <div class="score-display" id="finalScore">0/10</div>
+      <div class="category-results" id="categoryResults">
+        <!-- Category results will be inserted here -->
+      </div>
+      <button class="restart-btn" id="restartBtn">Play Again</button>
+      <form action="leaderboard.html">
+        <button class="restart-btn" id="restart-btn">View Leaderboard</button>
+      </form>
+    </div>
+
+    <script src="Quiz.js"></script>
+  </body>
+</html>

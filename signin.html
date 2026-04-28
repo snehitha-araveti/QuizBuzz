@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - Interactive Quiz Platform</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6366f1",
+              secondary: "#1f2937",
+            },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :where([class^="ri-"])::before {
+        content: "\f3c2";
+      }
+      .theme-light {
+        --bg-primary: #ffffff;
+        --text-primary: #1f2937;
+        --input-bg: #f3f4f6;
+        --bg-gradient: linear-gradient(135deg, #f0f4ff 0%, #f9f9ff 100%);
+      }
+      .theme-dark {
+        --bg-primary: #111827;
+        --text-primary: #ffffff;
+        --input-bg: #1f2937;
+        --bg-gradient: linear-gradient(135deg, #1a1f2e 0%, #111827 100%);
+      }
+      .form-container {
+        animation: float 6s ease-in-out infinite;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      .input-field {
+        transition: all 0.3s ease;
+      }
+      .input-field:focus {
+        transform: scale(1.02);
+      }
+      .theme-toggle {
+        transition: transform 0.5s ease;
+      }
+      .theme-toggle:hover {
+        transform: rotate(180deg);
+      }
+    </style>
+  </head>
+  <body
+    class="theme-light min-h-screen transition-colors duration-300"
+    x-data="{ darkMode: false }"
+  >
+    <div
+      class="min-h-screen flex flex-col"
+      style="background: var(--bg-gradient)"
+    >
+      <nav
+        class="w-full px-6 py-4 flex justify-between items-center fixed top-0 z-50 backdrop-blur-md bg-opacity-80"
+        style="background-color: var(--bg-primary)"
+      >
+        <div class="flex items-center gap-2">
+          <div
+            class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center"
+          >
+            <span class="text-white font-['Pacifico']">QuizBuzz</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <button
+            id="themeToggle"
+            class="w-10 h-10 rounded-full flex items-center justify-center theme-toggle"
+          >
+            <i class="ri-sun-line text-xl"></i>
+          </button>
+          <a href="login.html" class="text-primary">Login</a>
+        </div>
+      </nav>
+      <main class="flex-1 flex items-center justify-center px-6 pt-20">
+        <div class="w-full max-w-md form-container">
+          <div
+            class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 relative overflow-hidden"
+          >
+            <div
+              class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"
+            ></div>
+            <div class="relative">
+              <h1
+                class="text-3xl font-bold mb-2 bg-gradient-to-r from-primary to-violet-500 bg-clip-text text-transparent"
+              >
+                Welcome to Quiz Platform
+              </h1>
+              <p class="text-gray-600 dark:text-gray-400 mb-8">
+                Join millions of learners worldwide!
+              </p>
+              <form id="signupForm" class="space-y-6">
+                <div>
+                  <div class="relative">
+                    <input
+                      type="text"
+                      id="username"
+                      class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-700 border-2 border-transparent focus:border-primary outline-none transition-all input-field"
+                      placeholder="Username"
+                      required
+                    />
+                    <div
+                      class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center"
+                    >
+                      <i class="ri-user-line text-gray-400"></i>
+                    </div>
+                  </div>
+                  <span
+                    class="text-red-500 text-sm hidden"
+                    id="usernameError"
+                  ></span>
+                </div>
+                <div>
+                  <div class="relative">
+                    <input
+                      type="email"
+                      id="email"
+                      class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-700 border-2 border-transparent focus:border-primary outline-none transition-all input-field"
+                      placeholder="Email address"
+                      required
+                    />
+                    <div
+                      class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center"
+                    >
+                      <i class="ri-mail-line text-gray-400"></i>
+                    </div>
+                  </div>
+                  <span
+                    class="text-red-500 text-sm hidden"
+                    id="emailError"
+                  ></span>
+                </div>
+                <div>
+                  <div class="relative">
+                    <input
+                      type="password"
+                      id="password"
+                      class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-700 border-2 border-transparent focus:border-primary outline-none transition-all input-field"
+                      placeholder="Password"
+                      required
+                    />
+                    <div
+                      class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center cursor-pointer"
+                      id="togglePassword"
+                    >
+                      <i class="ri-eye-line text-gray-400"></i>
+                    </div>
+                  </div>
+                  <span
+                    class="text-red-500 text-sm hidden"
+                    id="passwordError"
+                  ></span>
+                </div>
+                <div>
+                  <div class="relative">
+                    <input
+                      type="password"
+                      id="confirmPassword"
+                      class="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-gray-700 border-2 border-transparent focus:border-primary outline-none transition-all input-field"
+                      placeholder="Confirm password"
+                      required
+                    />
+                    <div
+                      class="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center cursor-pointer"
+                      id="toggleConfirmPassword"
+                    >
+                      <i class="ri-eye-line text-gray-400"></i>
+                    </div>
+                  </div>
+                  <span
+                    class="text-red-500 text-sm hidden"
+                    id="confirmPasswordError"
+                  ></span>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-primary text-white py-3 rounded-xl hover:bg-primary/90 transition-colors !rounded-button whitespace-nowrap cursor-pointer"
+                >
+                  Create Account
+                </button>
+              </form>
+              <div class="mt-6">
+                <div class="relative">
+                  <div class="absolute inset-0 flex items-center">
+                    <div
+                      class="w-full border-t border-gray-300 dark:border-gray-700"
+                    ></div>
+                  </div>
+                  <div class="relative flex justify-center text-sm">
+                    <span class="px-2 bg-white dark:bg-gray-800 text-gray-500"
+                      >Or continue with</span
+                    >
+                  </div>
+                </div>
+                <div class="mt-6 grid grid-cols-3 gap-3">
+                  <button
+                    id="googleSignIn"
+                    class="flex justify-center items-center py-2.5 border rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+                  >
+                    <i class="ri-google-fill text-xl text-red-500"></i>
+                  </button>
+                  <button
+                    class="flex justify-center items-center py-2.5 border rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+                  >
+                    <i class="ri-facebook-fill text-xl text-blue-600"></i>
+                  </button>
+                  <button
+                    class="flex justify-center items-center py-2.5 border rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer"
+                  >
+                    <i class="ri-apple-fill text-xl"></i>
+                  </button>
+                </div>
+              </div>
+              <p
+                class="mt-8 text-center text-sm text-gray-600 dark:text-gray-400"
+              >
+                Already have an account?
+                <a
+                  href="login.html"
+                  class="font-medium text-primary hover:text-primary/80 transition-colors"
+                  >Login here</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const themeToggle = document.getElementById("themeToggle");
+        const body = document.body;
+        const icon = themeToggle.querySelector("i");
+        function toggleTheme() {
+          if (body.classList.contains("theme-light")) {
+            body.classList.remove("theme-light");
+            body.classList.add("theme-dark");
+            icon.classList.remove("ri-sun-line");
+            icon.classList.add("ri-moon-line");
+          } else {
+            body.classList.remove("theme-dark");
+            body.classList.add("theme-light");
+            icon.classList.remove("ri-moon-line");
+            icon.classList.add("ri-sun-line");
+          }
+        }
+        themeToggle.addEventListener("click", toggleTheme);
+        const form = document.getElementById("signupForm");
+        const username = document.getElementById("username");
+        const email = document.getElementById("email");
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const togglePassword = document.getElementById("togglePassword");
+        const toggleConfirmPassword = document.getElementById(
+          "toggleConfirmPassword"
+        );
+        const googleSignIn = document.getElementById("googleSignIn");
+        togglePassword.addEventListener("click", function () {
+          const type =
+            password.getAttribute("type") === "password" ? "text" : "password";
+          password.setAttribute("type", type);
+          this.querySelector("i").classList.toggle("ri-eye-line");
+          this.querySelector("i").classList.toggle("ri-eye-off-line");
+        });
+        toggleConfirmPassword.addEventListener("click", function () {
+          const type =
+            confirmPassword.getAttribute("type") === "password"
+              ? "text"
+              : "password";
+          confirmPassword.setAttribute("type", type);
+          this.querySelector("i").classList.toggle("ri-eye-line");
+          this.querySelector("i").classList.toggle("ri-eye-off-line");
+        });
+        googleSignIn.addEventListener("click", function () {
+          const loadingModal = document.createElement("div");
+          loadingModal.className =
+            "fixed inset-0 flex items-center justify-center z-50";
+          loadingModal.innerHTML = `
+      <div class="fixed inset-0 bg-black bg-opacity-50"></div>
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 relative z-10 max-w-md w-full mx-4">
+      <div class="text-center">
+      <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+      <i class="ri-loader-4-line text-3xl text-primary animate-spin"></i>
+      </div>
+      <h3 class="text-xl font-semibold mb-2">Connecting to Google</h3>
+      <p class="text-gray-600 dark:text-gray-400 mb-6">Please wait while we connect to your Google account...</p>
+      </div>
+      </div>
+      `;
+          document.body.appendChild(loadingModal);
+          // Simulate Google sign-in process
+          setTimeout(() => {
+            loadingModal.remove();
+            const successModal = document.createElement("div");
+            successModal.className =
+              "fixed inset-0 flex items-center justify-center z-50";
+            successModal.innerHTML = `
+      <div class="fixed inset-0 bg-black bg-opacity-50"></div>
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 relative z-10 max-w-md w-full mx-4">
+      <div class="text-center">
+      <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+      <i class="ri-check-line text-3xl text-green-500"></i>
+      </div>
+      <h3 class="text-xl font-semibold mb-2">Google Sign-In Successful!</h3>
+      <p class="text-gray-600 dark:text-gray-400 mb-6">You have successfully signed in with your Google account.</p>
+      <button class="bg-primary text-white px-6 py-2 rounded-xl hover:bg-primary/90 transition-colors !rounded-button whitespace-nowrap">
+      Continue
+      </button>
+      </div>
+      </div>
+      `;
+            document.body.appendChild(successModal);
+            successModal
+              .querySelector("button")
+              .addEventListener("click", () => {
+                successModal.remove();
+                window.location.href = "login.html";
+              });
+          }, 2000);
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          let isValid = true;
+          if (username.value.length < 3) {
+            document.getElementById("usernameError").textContent =
+              "Username must be at least 3 characters long";
+            document.getElementById("usernameError").classList.remove("hidden");
+            isValid = false;
+          } else {
+            document.getElementById("usernameError").classList.add("hidden");
+          }
+          if (!email.value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+            document.getElementById("emailError").textContent =
+              "Please enter a valid email address";
+            document.getElementById("emailError").classList.remove("hidden");
+            isValid = false;
+          } else {
+            document.getElementById("emailError").classList.add("hidden");
+          }
+          if (password.value.length < 6) {
+            document.getElementById("passwordError").textContent =
+              "Password must be at least 6 characters long";
+            document.getElementById("passwordError").classList.remove("hidden");
+            isValid = false;
+          } else {
+            document.getElementById("passwordError").classList.add("hidden");
+          }
+          if (password.value !== confirmPassword.value) {
+            document.getElementById("confirmPasswordError").textContent =
+              "Passwords do not match";
+            document
+              .getElementById("confirmPasswordError")
+              .classList.remove("hidden");
+            isValid = false;
+          } else {
+            document
+              .getElementById("confirmPasswordError")
+              .classList.add("hidden");
+          }
+          if (isValid) {
+            const successModal = document.createElement("div");
+            successModal.className =
+              "fixed inset-0 flex items-center justify-center z-50";
+            successModal.innerHTML = `
+      <div class="fixed inset-0 bg-black bg-opacity-50"></div>
+      <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 relative z-10 max-w-md w-full mx-4">
+      <div class="text-center">
+      <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+      <i class="ri-check-line text-3xl text-green-500"></i>
+      </div>
+      <h3 class="text-xl font-semibold mb-2">Registration Successful!</h3>
+      <p class="text-gray-600 dark:text-gray-400 mb-6">Your account has been created successfully. Please check your email for verification.</p>
+      <button class="bg-primary text-white px-6 py-2 rounded-xl hover:bg-primary/90 transition-colors !rounded-button whitespace-nowrap">
+      Continue to Login
+      </button>
+      </div>
+      </div>
+      `;
+            document.body.appendChild(successModal);
+            successModal
+              .querySelector("button")
+              .addEventListener("click", () => {
+                successModal.remove();
+                window.location.href = "login.html";
+              });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

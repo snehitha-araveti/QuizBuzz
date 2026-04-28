@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz Leaderboard | Brainiac Challenge</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Montserrat:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @import url("leaderboard.css");
+    </style>
+  </head>
+  <body>
+    <div class="stars" id="stars"></div>
+
+    <div class="leaderboard-container">
+      <div class="header">
+        <h1>Leaderboard</h1>
+        <p class="subtitle">See how you stack up against the top players</p>
+      </div>
+
+      <div class="tabs">
+        <div class="tab active">All Categories</div>
+        <div class="tab">Science</div>
+        <div class="tab">History</div>
+        <div class="tab">Technology</div>
+      </div>
+
+      <div class="leaderboard">
+        <div class="leaderboard-header">
+          <div>Rank</div>
+          <div>Player</div>
+          <div>Score</div>
+          <div>Date</div>
+        </div>
+
+        <div class="leaderboard-row">
+          <div class="rank rank-1">1</div>
+          <div class="user">
+            <div class="avatar">QT</div>
+            <div class="username">QuizTitan</div>
+          </div>
+          <div class="score">98%</div>
+          <div class="date">Today</div>
+        </div>
+
+        <div class="leaderboard-row">
+          <div class="rank rank-2">2</div>
+          <div class="user">
+            <div class="avatar">BG</div>
+            <div class="username">BrainGuru</div>
+          </div>
+          <div class="score">95%</div>
+          <div class="date">Yesterday</div>
+        </div>
+
+        <div class="leaderboard-row">
+          <div class="rank rank-3">3</div>
+          <div class="user">
+            <div class="avatar">TW</div>
+            <div class="username">TriviaWizard</div>
+          </div>
+          <div class="score">93%</div>
+          <div class="date">2 days ago</div>
+        </div>
+
+        <div class="leaderboard-row">
+          <div class="rank">4</div>
+          <div class="user">
+            <div class="avatar">SM</div>
+            <div class="username">SmartMinds</div>
+          </div>
+          <div class="score">90%</div>
+          <div class="date">3 days ago</div>
+        </div>
+
+        <div class="leaderboard-row">
+          <div class="rank">5</div>
+          <div class="user">
+            <div class="avatar">KK</div>
+            <div class="username">KnowledgeKing</div>
+          </div>
+          <div class="score">88%</div>
+          <div class="date">1 week ago</div>
+        </div>
+
+        <div class="leaderboard-row">
+          <div class="rank">6</div>
+          <div class="user">
+            <div class="avatar">Y</div>
+            <div class="username">You</div>
+          </div>
+          <div class="score">85%</div>
+          <div class="date">Just now</div>
+        </div>
+      </div>
+
+      <div class="personal-best">
+        <h2 class="section-title">
+          <i class="fas fa-user-astronaut"></i>Your Personal Bests
+        </h2>
+
+        <div class="personal-scores">
+          <div class="score-card">
+            <div class="score-category science-category">
+              <i class="fas fa-flask"></i> Science
+            </div>
+            <div class="score-value">92%</div>
+            <div class="score-date">Achieved: 2 days ago</div>
+          </div>
+
+          <div class="score-card">
+            <div class="score-category history-category">
+              <i class="fas fa-landmark"></i> History
+            </div>
+            <div class="score-value">88%</div>
+            <div class="score-date">Achieved: 1 week ago</div>
+          </div>
+
+          <div class="score-card">
+            <div class="score-category technology-category">
+              <i class="fas fa-laptop-code"></i> Technology
+            </div>
+            <div class="score-value">95%</div>
+            <div class="score-date">Achieved: Yesterday</div>
+          </div>
+
+          <div class="score-card">
+            <div class="score-category art-category">
+              <i class="fas fa-palette"></i> Art & Culture
+            </div>
+            <div class="score-value">85%</div>
+            <div class="score-date">Achieved: 3 days ago</div>
+          </div>
+
+          <div class="score-card">
+            <div class="score-category geography-category">
+              <i class="fas fa-globe-americas"></i> Geography
+            </div>
+            <div class="score-value">90%</div>
+            <div class="score-date">Achieved: 5 days ago</div>
+          </div>
+
+          <div class="score-card">
+            <div class="score-category sports-category">
+              <i class="fas fa-running"></i> Sports
+            </div>
+            <div class="score-value">82%</div>
+            <div class="score-date">Achieved: 2 weeks ago</div>
+          </div>
+        </div>
+      </div>
+
+      <form action="home.html">
+        <div class="action-buttons">
+          <button class="btn" id="goBackBtn">
+            <i class="fas fa-arrow-left btn-icon"></i>
+            Go Back to Home
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script src="leaderboard.js"></script>
+  </body>
+</html>

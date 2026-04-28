@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Interactive Quiz Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6C63FF",
+              secondary: "#4338ca",
+            },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :where([class^="ri-"])::before {
+        content: "\f3c2";
+      }
+
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .animate-gradient {
+        background: linear-gradient(45deg, #0f172a, #1e293b, #334155);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+      }
+
+      @keyframes gradient {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .floating {
+        animation: floating 3s ease-in-out infinite;
+      }
+
+      @keyframes floating {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .ripple {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .ripple:after {
+        content: "";
+        background: rgba(255, 255, 255, 0.3);
+        position: absolute;
+        border-radius: 50%;
+        animation: ripple 0.6s linear;
+        opacity: 0;
+      }
+
+      @keyframes ripple {
+        0% {
+          width: 0;
+          height: 0;
+          opacity: 0.5;
+        }
+        100% {
+          width: 500px;
+          height: 500px;
+          opacity: 0;
+        }
+      }
+
+      input:-webkit-autofill,
+      input:-webkit-autofill:hover,
+      input:-webkit-autofill:focus {
+        -webkit-box-shadow: 0 0 0px 1000px #1a1a1a inset;
+        -webkit-text-fill-color: white;
+        transition: background-color 5000s ease-in-out 0s;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen animate-gradient text-white">
+    <nav class="fixed w-full top-0 z-50 glass-effect">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+          <div class="flex items-center">
+            <a href="/" class="text-2xl font-['Pacifico'] text-white"
+              >QuizBuzz</a
+            >
+          </div>
+          <div class="flex items-center space-x-4">
+            <button class="text-white hover:text-primary transition-colors">
+              Login
+            </button>
+            <button
+              class="bg-primary hover:bg-secondary text-white px-4 py-2 !rounded-button transition-colors"
+            >
+              <a href="signin.html">Sign up</a>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="min-h-screen flex items-center justify-center px-4">
+      <div
+        class="glass-effect p-8 rounded-lg w-full max-w-md relative overflow-hidden"
+      >
+        <div
+          class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary"
+        ></div>
+
+        <h2 class="text-2xl font-bold mb-6 text-center">Welcome Back!</h2>
+
+        <form id="loginForm" class="space-y-6">
+          <div>
+            <label class="block text-sm font-medium mb-2">Email</label>
+            <div class="relative">
+              <i
+                class="ri-mail-line absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              ></i>
+              <input
+                type="email"
+                id="email"
+                class="w-full bg-[#1a1a1a] border border-gray-700 rounded pl-10 pr-4 py-2 focus:outline-none focus:border-primary transition-colors"
+                placeholder="Enter your email"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2">Password</label>
+            <div class="relative">
+              <i
+                class="ri-lock-line absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              ></i>
+              <input
+                type="password"
+                id="password"
+                class="w-full bg-[#1a1a1a] border border-gray-700 rounded pl-10 pr-4 py-2 focus:outline-none focus:border-primary transition-colors"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="flex items-center">
+              <input
+                type="checkbox"
+                class="w-4 h-4 rounded border-gray-700 text-primary focus:ring-primary"
+              />
+              <span class="ml-2 text-sm">Remember me</span>
+            </label>
+            <a
+              href="signin.html"
+              class="text-sm text-primary hover:text-secondary transition-colors"
+              >Forgot Password?</a
+            >
+          </div>
+
+          <div id="captcha" class="bg-[#1a1a1a] p-4 rounded text-center">
+            <span
+              id="captchaText"
+              class="font-mono text-lg tracking-wider"
+            ></span>
+            <button
+              type="button"
+              id="refreshCaptcha"
+              class="ml-2 text-primary hover:text-secondary"
+            >
+              <i class="ri-refresh-line"></i>
+            </button>
+          </div>
+          <input
+            type="text"
+            id="captchaInput"
+            class="w-full bg-[#1a1a1a] border border-gray-700 rounded px-4 py-2 focus:outline-none focus:border-primary"
+            placeholder="Enter captcha"
+            required
+          />
+          <div class="flex space-x-4">
+            <button
+              type="submit"
+              class="flex-1 bg-primary hover:bg-secondary text-white py-2 !rounded-button transition-all ripple"
+            >
+              Login
+            </button>
+
+            <button
+              type="reset"
+              class="flex-1 border border-primary text-primary hover:bg-primary hover:text-white py-2 !rounded-button transition-colors"
+            >
+              Clear
+            </button>
+          </div>
+        </form>
+
+        <p class="mt-6 text-center text-sm">
+          Don't have an account?
+          <a
+            href="signin.html"
+            class="text-primary hover:text-secondary transition-colors"
+            >Sign up now</a
+          >
+        </p>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const loginForm = document.getElementById("loginForm");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const captchaText = document.getElementById("captchaText");
+        const captchaInput = document.getElementById("captchaInput");
+        const refreshCaptcha = document.getElementById("refreshCaptcha");
+
+        function generateCaptcha() {
+          const chars =
+            "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+          let captcha = "";
+          for (let i = 0; i < 6; i++) {
+            captcha += chars.charAt(Math.floor(Math.random() * chars.length));
+          }
+          captchaText.textContent = captcha;
+          return captcha;
+        }
+
+        let currentCaptcha = generateCaptcha();
+        refreshCaptcha.addEventListener("click", () => {
+          currentCaptcha = generateCaptcha();
+        });
+        loginForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const email = emailInput.value;
+          const password = passwordInput.value;
+          const captcha = captchaInput.value;
+
+          if (!email || !password || !captcha) {
+            showError("Please fill in all fields");
+            return;
+          }
+
+          if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+            showError("Please enter a valid email address");
+            return;
+          }
+
+          if (password.length < 6) {
+            showError("Password must be at least 6 characters long");
+            return;
+          }
+
+          if (captcha !== currentCaptcha) {
+            showError("Invalid captcha");
+            currentCaptcha = generateCaptcha();
+            captchaInput.value = "";
+            return;
+          }
+
+          showSuccess("Login successful!");
+          loginForm.reset();
+          currentCaptcha = generateCaptcha();
+          window.location.href = "profile.html"; // Redirect to profile.html
+        });
+
+        function showError(message) {
+          const alert = document.createElement("div");
+          alert.className =
+            "fixed top-4 right-4 bg-red-500 text-white px-6 py-3 rounded shadow-lg transition-opacity duration-300";
+          alert.textContent = message;
+          document.body.appendChild(alert);
+          setTimeout(() => {
+            alert.style.opacity = "0";
+            setTimeout(() => alert.remove(), 300);
+          }, 3000);
+        }
+
+        function showSuccess(message) {
+          const alert = document.createElement("div");
+          alert.className =
+            "fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded shadow-lg transition-opacity duration-300";
+          alert.textContent = message;
+          document.body.appendChild(alert);
+          setTimeout(() => {
+            alert.style.opacity = "0";
+            setTimeout(() => alert.remove(), 300);
+          }, 3000);
+        }
+      });
+    </script>
+  </body>
+</html>
